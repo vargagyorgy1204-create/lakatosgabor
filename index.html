@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lakatos Gábor — Barber Budapest</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
 <!-- Recording mode: activate with ?record=1 in the URL or localStorage.recordMode='1'.
      Runs first/inline so html.recording-mode is set before first paint (no flash of
      normal timing). Safe to delete this snippet + recording-mode.css + recording-mode.js
@@ -85,6 +87,7 @@ nav.scrolled{background:rgba(14,14,14,0.88);box-shadow:0 12px 40px rgba(0,0,0,0.
 .cta-btn{display:inline-flex;padding:0 40px;height:62px;background:linear-gradient(120deg,var(--rust-light) 0%,var(--gold) 100%);color:white;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:4px;text-transform:uppercase;border:1px solid rgba(255,255,255,.62);cursor:pointer;transition:all .2s;border-radius:50px;line-height:1.3;text-align:center;align-items:center;justify-content:center;white-space:normal;position:relative;overflow:hidden;box-shadow:0 0 24px rgba(224,112,64,.65),0 0 52px rgba(200,96,42,.3),inset 0 1px 0 rgba(255,255,255,.28)}
 .cta-btn::before{content:'';position:absolute;top:0;left:-75%;width:45%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:cta-shimmer 3.5s ease-in-out infinite;pointer-events:none}
 .cta-btn:hover{background:linear-gradient(120deg,var(--rust-light) 0%,var(--gold) 100%);transform:scale(1.04);box-shadow:0 0 24px rgba(224,112,64,.65),0 0 52px rgba(200,96,42,.3)}
+.cta-label{white-space:nowrap}
 @keyframes cta-shimmer{0%,55%{left:-75%}100%{left:140%}}
 @keyframes shimmer{to{left:160%}}
 
@@ -126,6 +129,7 @@ section{padding:90px 40px}
 .about-text.reveal.visible .stat-item:nth-child(4){transition-delay:1050ms}
 .stat-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--gold);line-height:1}
 .stat-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-top:2px}
+.sample-tag{font-size:12px;letter-spacing:0;text-transform:none}
 
 /* SERVICES */
 #services{background:#111111}
@@ -174,6 +178,7 @@ section{padding:90px 40px}
 #reviews .reveal{transform:translateY(24px);transition:opacity 1.2s ease-out,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 #reviews .reveal.visible{transform:translateY(0)}
 #reviews .section-eyebrow,#reviews .section-title{text-align:right}
+.reviews-note{font-size:13px;color:#A0A0A0;text-align:right;margin:-12px 0 20px}
 .reviews-wrap{position:relative}
 .reviews-scroll{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 24px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .reviews-scroll::-webkit-scrollbar{display:none}
@@ -207,7 +212,8 @@ section{padding:90px 40px}
 .cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .cal-month{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--white)}
 .cal-nav{background:none;border:1px solid var(--border);color:var(--cream);width:30px;height:30px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s;line-height:1;border-radius:8px}
-.cal-nav:hover{background:var(--rust);border-color:var(--rust)}
+.cal-nav:hover:not(:disabled){background:var(--rust);border-color:var(--rust)}
+.cal-nav:disabled{opacity:.3;cursor:default}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .cal-day-name{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#444;text-align:center;padding:6px 0}
 .cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;border:1px solid transparent;transition:all .2s;border-radius:8px}
@@ -216,6 +222,8 @@ section{padding:90px 40px}
 .cal-day.other{color:#333;cursor:default}
 .cal-day.today{border-color:#444}
 .cal-day.booked{color:#2A2A2A;cursor:not-allowed}
+.cal-day.booked.off{color:#555}
+.slots-empty{grid-column:1/-1;text-align:center;padding:20px 0;font-size:12px;color:var(--gray)}
 .time-wrap{margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
 .time-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:10px}
 .time-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -237,7 +245,7 @@ section{padding:90px 40px}
 .booking-confirm.show{display:block}
 .confirm-check{font-size:36px;color:var(--rust);margin-bottom:10px}
 .confirm-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;color:var(--white)}
-.confirm-sub{font-size:12px;color:var(--gray);margin-top:6px;line-height:1.6}
+.confirm-sub{font-size:12px;color:var(--gray);margin-top:6px;line-height:1.6;overflow-wrap:anywhere}
 
 /* LOCATION */
 #location{background:#111111}
@@ -265,7 +273,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
 .footer-social{display:flex;gap:10px;justify-content:center;margin-bottom:24px}
 .footer-social a{width:38px;height:38px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gray);transition:all .2s;border-radius:10px}
 .footer-social a:hover{border-color:var(--rust);color:var(--rust)}
-.footer-copy{font-size:10px;color:#333;letter-spacing:1px}
+.footer-copy{font-size:12px;color:#9A9A9A;letter-spacing:.5px;line-height:1.7}
 .footer-copy a{color:#fff;transition:color .2s}
 .footer-copy a:hover{color:var(--rust)}
 
@@ -314,7 +322,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
     <div class="nav-links">
     <a href="#about">Rólam</a>
     <a href="#services">Árak</a>
-    <a href="#gallery">Galeria</a>
+    <a href="#gallery">Galéria</a>
 
     <a href="#location">Kapcsolat</a>
   </div>
@@ -327,7 +335,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
 <div class="mobile-menu" id="mobileMenu">
   <a href="#about">Rólam</a>
   <a href="#services">Árak</a>
-  <a href="#gallery">Galeria</a>
+  <a href="#gallery">Galéria</a>
   <a href="#reviews">Vélemények</a>
   <a href="#booking">Foglalás</a>
   <a href="#location">Kapcsolat</a>
@@ -367,7 +375,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
           Spotify
         </a>
       </div>
-      <a href="#booking" class="cta-btn"><span class="hero-letter" style="--letter-delay:.82s;--letter-duration:.68s">I</span><span class="hero-letter" style="--letter-delay:.93s;--letter-duration:.76s">d</span><span class="hero-letter" style="--letter-delay:.88s;--letter-duration:.7s">ő</span><span class="hero-letter" style="--letter-delay:1.04s;--letter-duration:.84s">p</span><span class="hero-letter" style="--letter-delay:1.12s;--letter-duration:.72s">o</span><span class="hero-letter" style="--letter-delay:1.21s;--letter-duration:.86s">n</span><span class="hero-letter" style="--letter-delay:1.16s;--letter-duration:.74s">t</span><span class="hero-letter" style="--letter-delay:1.32s;--letter-duration:.8s">o</span><span class="hero-letter" style="--letter-delay:1.4s;--letter-duration:.7s">t</span> <span class="hero-letter" style="--letter-delay:1.52s;--letter-duration:.82s">f</span><span class="hero-letter" style="--letter-delay:1.61s;--letter-duration:.74s">o</span><span class="hero-letter" style="--letter-delay:1.7s;--letter-duration:.9s">g</span><span class="hero-letter" style="--letter-delay:1.65s;--letter-duration:.72s">l</span><span class="hero-letter" style="--letter-delay:1.82s;--letter-duration:.84s">a</span><span class="hero-letter" style="--letter-delay:1.91s;--letter-duration:.76s">l</span><span class="hero-letter" style="--letter-delay:2.02s;--letter-duration:.88s">o</span><span class="hero-letter" style="--letter-delay:2.12s;--letter-duration:.78s">k</span></a>
+      <a href="#booking" class="cta-btn"><span class="cta-label"><span class="hero-letter" style="--letter-delay:.82s;--letter-duration:.68s">I</span><span class="hero-letter" style="--letter-delay:.93s;--letter-duration:.76s">d</span><span class="hero-letter" style="--letter-delay:.88s;--letter-duration:.7s">ő</span><span class="hero-letter" style="--letter-delay:1.04s;--letter-duration:.84s">p</span><span class="hero-letter" style="--letter-delay:1.12s;--letter-duration:.72s">o</span><span class="hero-letter" style="--letter-delay:1.21s;--letter-duration:.86s">n</span><span class="hero-letter" style="--letter-delay:1.16s;--letter-duration:.74s">t</span><span class="hero-letter" style="--letter-delay:1.32s;--letter-duration:.8s">o</span><span class="hero-letter" style="--letter-delay:1.4s;--letter-duration:.7s">t</span> <span class="hero-letter" style="--letter-delay:1.52s;--letter-duration:.82s">f</span><span class="hero-letter" style="--letter-delay:1.61s;--letter-duration:.74s">o</span><span class="hero-letter" style="--letter-delay:1.7s;--letter-duration:.9s">g</span><span class="hero-letter" style="--letter-delay:1.65s;--letter-duration:.72s">l</span><span class="hero-letter" style="--letter-delay:1.82s;--letter-duration:.84s">a</span><span class="hero-letter" style="--letter-delay:1.91s;--letter-duration:.76s">l</span><span class="hero-letter" style="--letter-delay:2.02s;--letter-duration:.88s">o</span><span class="hero-letter" style="--letter-delay:2.12s;--letter-duration:.78s">k</span></span></a>
     </div>
   </div>
 
@@ -392,7 +400,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
           </div>
           <div class="stat-item">
             <div class="stat-num">800+</div>
-            <div class="stat-label">Elégedett ügyfél</div>
+            <div class="stat-label">Elégedett ügyfél <span class="sample-tag">(minta)</span></div>
           </div>
           <div class="stat-item">
             <div class="stat-num">3K+</div>
@@ -400,7 +408,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
           </div>
           <div class="stat-item">
             <div class="stat-num">4.9★</div>
-            <div class="stat-label">Átlagos értékelés</div>
+            <div class="stat-label">Átlagos értékelés <span class="sample-tag">(minta)</span></div>
           </div>
         </div>
       </div>
@@ -495,8 +503,9 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
 <!-- REVIEWS -->
 <section id="reviews">
   <div class="section-container">
-    <div class="section-eyebrow">Velemenyek</div>
+    <div class="section-eyebrow">Vélemények</div>
     <h2 class="section-title">MIT MONDANAK</h2>
+    <p class="reviews-note">Minta vélemények (fiktív)</p>
     <div class="reviews-wrap">
     <div class="reviews-nav">
       <button class="reviews-btn" id="rev-prev" aria-label="Előző">
@@ -509,13 +518,13 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
     <div class="reviews-scroll">
       <div class="review-card">
         <div class="review-quote">"</div>
-        <div class="review-text">Gábornál jártam először, és nem fogok máshová menni. Pontosan azt kapta, amit kért. Profi, gyors, barátságos légkör.</div>
+        <div class="review-text">Gábornál jártam először, és nem fogok máshová menni. Pontosan azt kaptam, amit kértem. Profi, gyors, barátságos légkör.</div>
         <div class="review-footer">
           <div class="review-avatar">KP</div>
           <div>
             <div class="review-name">Kovács Péter</div>
             <div class="review-stars">★★★★★</div>
-            <div class="review-source">Google · 2026 május</div>
+            <div class="review-source">2026 május</div>
           </div>
         </div>
       </div>
@@ -527,7 +536,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
           <div>
             <div class="review-name">Nagy Ádám</div>
             <div class="review-stars">★★★★★</div>
-            <div class="review-source">Google · 2026 április</div>
+            <div class="review-source">2026 április</div>
           </div>
         </div>
       </div>
@@ -539,7 +548,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
           <div>
             <div class="review-name">Horváth Bence</div>
             <div class="review-stars">★★★★★</div>
-            <div class="review-source">Facebook · 2026 március</div>
+            <div class="review-source">2026 március</div>
           </div>
         </div>
       </div>
@@ -551,7 +560,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
           <div>
             <div class="review-name">Szabó Márk</div>
             <div class="review-stars">★★★★★</div>
-            <div class="review-source">Google · 2026 február</div>
+            <div class="review-source">2026 február</div>
           </div>
         </div>
       </div>
@@ -563,7 +572,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
           <div>
             <div class="review-name">Kiss Balázs</div>
             <div class="review-stars">★★★★★</div>
-            <div class="review-source">Facebook · 2026 január</div>
+            <div class="review-source">2026 január</div>
           </div>
         </div>
       </div>
@@ -575,7 +584,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
           <div>
             <div class="review-name">Tóth Dávid</div>
             <div class="review-stars">★★★★★</div>
-            <div class="review-source">Google · 2025 december</div>
+            <div class="review-source">2025 december</div>
           </div>
         </div>
       </div>
@@ -600,9 +609,9 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
           </div>
           <div class="cal-grid" id="calGrid"></div>
           <div class="time-wrap">
-            <div class="time-label">Szabad időpontok — <span id="selectedDateLabel">Válassz egy napot</span></div>
+            <div class="time-label">Szabad időpontok — <span id="selectedDateLabel">Válasszon egy napot</span></div>
             <div class="time-slots" id="timeSlots">
-              <div style="font-size:11px;color:#333;grid-column:1/-1;text-align:center;padding:20px 0">Kattints egy dátumra</div>
+              <div class="slots-empty">Kattintson egy dátumra</div>
             </div>
           </div>
         </div>
@@ -611,12 +620,12 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
       <div style="display:flex;flex-direction:column">
         <div class="form-wrap" id="bookingForm">
           <div class="form-group">
-            <label class="form-label">Teljes neved *</label>
+            <label class="form-label">Az Ön teljes neve *</label>
             <input type="text" class="form-input" id="bookName" placeholder="pl. Kovács János">
           </div>
           <div class="form-group">
             <label class="form-label">Telefonszám *</label>
-            <input type="tel" class="form-input" id="bookPhone" placeholder="+36 20 123 4567">
+            <input type="tel" class="form-input" id="bookPhone" placeholder="+36 30 000 0000">
           </div>
           <div class="form-group">
             <label class="form-label">Email cím</label>
@@ -625,7 +634,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
           <div class="form-group">
             <label class="form-label">Szolgáltatás *</label>
             <select class="form-select" id="bookService">
-              <option value="">— Válassz szolgáltatást —</option>
+              <option value="">— Válasszon szolgáltatást —</option>
               <option value="klasszikus">Klasszikus Hajvágás — 8 000 Ft</option>
               <option value="szakall">Szakáll Igazítás — 4 000 Ft</option>
               <option value="csomag">Hajvágás + Szakáll — 10 500 Ft</option>
@@ -645,8 +654,8 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
         </div>
         <div class="booking-confirm" id="bookingConfirm">
           <div class="confirm-check">✔</div>
-          <div class="confirm-title">FOGLALÁS SIKERES!</div>
-          <div class="confirm-sub" id="confirmDetails">Hamarosan visszaigazolást küldünk emailben és SMS-ben.</div>
+          <div class="confirm-title">KÖSZÖNJÜK!</div>
+          <div class="confirm-sub" id="confirmDetails">Ez egy demó oldal, a foglalás nem került elküldésre.</div>
         </div>
       </div>
     </div>
@@ -657,21 +666,21 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
 <section id="location">
   <div class="section-container">
     <div class="section-eyebrow">Helyszín</div>
-    <h2 class="section-title">HOL TALÁLSZ</h2>
+    <h2 class="section-title">HOL TALÁL MEG</h2>
     <div class="location-grid">
       <div class="map-wrap">
-        <iframe src="https://maps.google.com/maps?q=1075+Budapest,+Király+utca+42&t=&z=16&ie=UTF8&iwloc=&output=embed" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=19.00%2C47.47%2C19.10%2C47.53&amp;layer=mapnik" title="Budapest térképe (általános, jelölő nélkül)" style="border:0" loading="lazy"></iframe>
       </div>
       <div class="location-info">
         <p><strong>Lakatos Barber Studio</strong></p>
-        <p>1075 Budapest,<br>Király utca 42.<br>II. emelet, 8-as ajtó</p>
+        <p>Minta utca 1.,<br>1000 Budapest (fiktív)</p>
         <p style="margin-top:16px">
           <strong>Telefon:</strong><br>
-          <a href="tel:+36301234567" style="color:#999;transition:color .2s" onmouseover="this.style.color='#C8602A'" onmouseout="this.style.color='#999'">+36 30 123 4567</a>
+          +36 30 000 0000
         </p>
         <p>
           <strong>Email:</strong><br>
-          <a href="mailto:info@lakatosbarbershop.hu" style="color:#999;transition:color .2s" onmouseover="this.style.color='#C8602A'" onmouseout="this.style.color='#999'">info@lakatosbarbershop.hu</a>
+          info@example.hu
         </p>
         <table class="hours-table">
           <tr><td>Hétfő – Péntek</td><td><strong>09:00 – 19:00</strong></td></tr>
@@ -701,7 +710,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
     </a>
   </div>
-  <div class="footer-copy">© 2026 Lakatos Gábor · <a href="https://varbro.pro" target="_blank">Made by VarBro</a> · Minden jog fenntartva</div>
+  <div class="footer-copy">Ez egy koncepció weboldal, a cég és az adatok fiktívek. Készítette: <a href="https://varbro.pro" target="_blank" rel="noopener">VarBro</a></div>
 </footer>
 
 <!-- Recording mode automation hooks (window.__heroReady / __revealSection / __forceRevealAll).
@@ -711,7 +720,6 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
 
 <script>
 // ─── CALENDAR ───────────────────────────────────────────
-const MONTHS=['JANUÁR','FEBRUÁR','MÁRCIUS','ÁPRILIS','MÁJUS','JÚNIUS','JÚLIUS','AUGUSZTUS','SZEPTEMBER','OKTÓBER','NOVEMBER','DECEMBER'];
 const DAYS_HU=['H','K','Sze','Cs','P','Szo','V'];
 const ALL_TIMES=['09:00','09:45','10:30','11:15','12:00','13:00','13:45','14:30','15:15','16:00','16:45','17:30'];
 
@@ -725,12 +733,37 @@ const TAKEN_MAP={
   22:['09:00','09:45','10:30','11:15','13:00','13:45','14:30','15:15']
 };
 
-let currentYear=2026, currentMonth=5; // 0-based: 5 = június
+// Nyitvatartás: zárás percben, a hét napja szerint (0 = vasárnap, zárva)
+const CLOSING_MINUTES=[null,19*60,19*60,19*60,19*60,19*60,17*60];
+const SERVICE_MINUTES={klasszikus:45,szakall:30,csomag:70,fade:55,borotvalas:40,gyerek:35};
+const monthFmt=new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'long'});
+const dayFmt=new Intl.DateTimeFormat('hu-HU',{month:'long',day:'numeric'});
+const dateFmt=new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'long',day:'numeric'});
+
+const startDate=new Date();
+let currentYear=startDate.getFullYear(), currentMonth=startDate.getMonth();
 let selectedDay=null, selectedTime=null;
+
+// Időpontok, amelyek a jövőben kezdődnek és zárásig befejeződnek
+function slotsFor(d){
+  const close=CLOSING_MINUTES[new Date(currentYear,currentMonth,d).getDay()];
+  if(!close) return [];
+  const minutes=SERVICE_MINUTES[document.getElementById('bookService').value]||45;
+  const now=new Date();
+  return ALL_TIMES.filter(t=>{
+    const [h,m]=t.split(':').map(Number);
+    return h*60+m+minutes<=close&&new Date(currentYear,currentMonth,d,h,m)>now;
+  });
+}
+
+function isAvailable(d){
+  const taken=TAKEN_MAP[d]||[];
+  return !BOOKED_DAYS.includes(d)&&slotsFor(d).some(t=>!taken.includes(t));
+}
 
 function renderCalendar(){
   const grid=document.getElementById('calGrid');
-  document.getElementById('calMonthTitle').textContent=MONTHS[currentMonth]+' '+currentYear;
+  document.getElementById('calMonthTitle').textContent=monthFmt.format(new Date(currentYear,currentMonth,1));
   grid.innerHTML='';
 
   DAYS_HU.forEach(d=>{
@@ -745,6 +778,10 @@ function renderCalendar(){
   const daysInMonth=new Date(currentYear,currentMonth+1,0).getDate();
   const prevDays=new Date(currentYear,currentMonth,0).getDate();
   const today=new Date();
+  const todayStart=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+
+  document.getElementById('prevMonth').disabled=
+    new Date(currentYear,currentMonth,1)<=new Date(today.getFullYear(),today.getMonth(),1);
 
   for(let i=0;i<offset;i++){
     const el=document.createElement('div');
@@ -755,19 +792,19 @@ function renderCalendar(){
 
   for(let d=1;d<=daysInMonth;d++){
     const el=document.createElement('div');
-    const isToday=today.getDate()===d&&today.getMonth()===currentMonth&&today.getFullYear()===currentYear;
-    const isBooked=BOOKED_DAYS.includes(d);
-    const isFullyTaken=TAKEN_MAP[d]&&TAKEN_MAP[d].length===ALL_TIMES.length;
-
-    if(isBooked||isFullyTaken){
-      el.className='cal-day booked';
+    const date=new Date(currentYear,currentMonth,d);
+    const closed=date<todayStart||date.getDay()===0;
+    el.className='cal-day';
+    if(date.getTime()===todayStart.getTime()) el.classList.add('today');
+    if(closed){
+      el.classList.add('booked','off');
+    } else if(!isAvailable(d)){
+      el.classList.add('booked');
     } else {
-      el.className='cal-day'+(isToday?' today':'');
-      if(selectedDay===d&&currentMonth===currentMonth&&currentYear===currentYear){
-        el.classList.add('active');
-      }
+      if(selectedDay===d) el.classList.add('active');
       el.addEventListener('click',()=>selectDay(d,el));
     }
+    if(el.classList.contains('booked')) el.setAttribute('aria-disabled','true');
     el.textContent=d;
     grid.appendChild(el);
   }
@@ -780,7 +817,7 @@ function selectDay(d,el){
   selectedTime=null;
 
   document.getElementById('selectedDateLabel').textContent=
-    d+'. '+MONTHS[currentMonth].toLowerCase().replace('á','a').replace('é','e')+'.'
+    dayFmt.format(new Date(currentYear,currentMonth,d));
 
   renderTimeSlots(d);
   updateSummary();
@@ -790,14 +827,15 @@ function renderTimeSlots(d){
   const wrap=document.getElementById('timeSlots');
   wrap.innerHTML='';
   const taken=TAKEN_MAP[d]||[];
-  ALL_TIMES.forEach(t=>{
+  const slots=slotsFor(d);
+  if(!slots.includes(selectedTime)) selectedTime=null;
+  slots.forEach(t=>{
     const el=document.createElement('div');
+    el.textContent=t;
     if(taken.includes(t)){
       el.className='time-slot taken';
-      el.textContent=t;
     } else {
-      el.className='time-slot';
-      el.textContent=t;
+      el.className='time-slot'+(t===selectedTime?' selected':'');
       el.addEventListener('click',()=>selectTime(t,el));
     }
     wrap.appendChild(el);
@@ -811,15 +849,36 @@ function selectTime(t,el){
   updateSummary();
 }
 
+function showEmptySlots(message){
+  const el=document.createElement('div');
+  el.className='slots-empty';
+  el.textContent=message;
+  document.getElementById('timeSlots').replaceChildren(el);
+}
+
+function clearSelection(){
+  selectedDay=null;selectedTime=null;
+  document.getElementById('selectedDateLabel').textContent='Válasszon egy napot';
+  showEmptySlots('Kattintson egy dátumra');
+}
+
 function updateSummary(){
   const s=document.getElementById('selectedSummary');
   if(selectedDay&&selectedTime){
-    s.textContent='Kiválasztott időpont: '+selectedDay+'. — '+selectedTime;
+    s.textContent='Kiválasztott időpont: '+dateFmt.format(new Date(currentYear,currentMonth,selectedDay))+' — '+selectedTime;
   } else if(selectedDay){
-    s.textContent='Válassz időpontot a naptárból';
+    s.textContent='Válasszon időpontot a naptárból';
   } else {
     s.textContent='';
   }
+}
+
+// A szolgáltatás hossza befolyásolja, mi fér még bele zárás előtt
+function refreshAvailability(){
+  if(selectedDay&&!isAvailable(selectedDay)) clearSelection();
+  renderCalendar();
+  if(selectedDay) renderTimeSlots(selectedDay);
+  updateSummary();
 }
 
 function submitBooking(){
@@ -827,55 +886,45 @@ function submitBooking(){
   const phone=document.getElementById('bookPhone').value.trim();
   const service=document.getElementById('bookService').value;
 
-  if(!name){alert('Kérlek add meg a neved!');return;}
-  if(!phone){alert('Kérlek add meg a telefonszámod!');return;}
-  if(!service){alert('Kérlek válassz egy szolgáltatást!');return;}
-  if(!selectedDay){alert('Kérlek válassz egy dátumot a naptárból!');return;}
-  if(!selectedTime){alert('Kérlek válassz egy időpontot!');return;}
+  if(!name){alert('Kérjük, adja meg a nevét!');return;}
+  if(!phone){alert('Kérjük, adja meg a telefonszámát!');return;}
+  if(!service){alert('Kérjük, válasszon szolgáltatást!');return;}
+  refreshAvailability();
+  if(!selectedDay){alert('Kérjük, válasszon dátumot a naptárból!');return;}
+  if(!selectedTime){alert('Kérjük, válasszon időpontot!');return;}
 
   document.getElementById('bookingForm').style.display='none';
-  const confirm=document.getElementById('bookingConfirm');
-  confirm.classList.add('show');
-  document.getElementById('confirmDetails').innerHTML=
-    '<strong style="color:#E8E0D5">'+name+'</strong><br>'+
-    selectedDay+'. '+MONTHS[currentMonth]+' '+currentYear+' — '+selectedTime+'<br><br>'+
-    'Hamarosan visszaigazolást küldünk emailben és SMS-ben.<br>'+
-    '<span style="color:#C8602A">info@lakatosbarbershop.hu · +36 30 123 4567</span>';
+  document.getElementById('bookingConfirm').classList.add('show');
+  const who=document.createElement('strong');
+  who.style.color='#E8E0D5';
+  who.textContent=name;
+  const br=()=>document.createElement('br');
+  document.getElementById('confirmDetails').replaceChildren(
+    who,br(),
+    dateFmt.format(new Date(currentYear,currentMonth,selectedDay))+' — '+selectedTime,br(),br(),
+    'Ez egy demó oldal, a foglalás nem került elküldésre.'
+  );
 }
 
-document.getElementById('prevMonth').addEventListener('click',()=>{
-  currentMonth--;
-  if(currentMonth<0){currentMonth=11;currentYear--;}
-  selectedDay=null;selectedTime=null;
+function changeMonth(step){
+  const next=new Date(currentYear,currentMonth+step,1);
+  currentYear=next.getFullYear();
+  currentMonth=next.getMonth();
+  clearSelection();
   renderCalendar();
-  document.getElementById('timeSlots').innerHTML='<div style="font-size:11px;color:#333;grid-column:1/-1;text-align:center;padding:20px 0">Kattints egy dátumra</div>';
-  document.getElementById('selectedDateLabel').textContent='Válassz egy napot';
   updateSummary();
-});
-
-document.getElementById('nextMonth').addEventListener('click',()=>{
-  currentMonth++;
-  if(currentMonth>11){currentMonth=0;currentYear++;}
-  selectedDay=null;selectedTime=null;
-  renderCalendar();
-  document.getElementById('timeSlots').innerHTML='<div style="font-size:11px;color:#333;grid-column:1/-1;text-align:center;padding:20px 0">Kattints egy dátumra</div>';
-  document.getElementById('selectedDateLabel').textContent='Válassz egy napot';
-  updateSummary();
-});
+}
+document.getElementById('prevMonth').addEventListener('click',()=>changeMonth(-1));
+document.getElementById('nextMonth').addEventListener('click',()=>changeMonth(1));
+document.getElementById('bookService').addEventListener('change',refreshAvailability);
 
 renderCalendar();
 
 // Auto-select first available day (today or next)
 (function(){
-  const avail=Array.from(document.querySelectorAll('.cal-day')).filter(
-    el=>!el.classList.contains('other')&&!el.classList.contains('booked')
-  );
-  if(avail.length){
-    const t=new Date();
-    const todayD=t.getFullYear()===currentYear&&t.getMonth()===currentMonth?t.getDate():1;
-    const pick=avail.find(el=>Number(el.textContent)>=todayD)||avail[0];
-    selectDay(Number(pick.textContent),pick);
-  }
+  const first=document.querySelector('.cal-day:not(.other):not(.booked)');
+  if(first) selectDay(Number(first.textContent),first);
+  else showEmptySlots('Ebben a hónapban nincs szabad időpont');
 })();
 
 // ─── NAV SCROLL ────────────────────────────────────────
