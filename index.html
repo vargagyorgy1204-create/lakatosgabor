@@ -5,7 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lakatos Gábor — Barber Budapest</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:,">
+<meta name="description" content="Lakatos Gábor barber, Budapest: koncepció weboldal fiktív adatokkal. Szolgáltatások, galéria és online időpontfoglalás bemutatója.">
+<link rel="canonical" href="https://vargagyorgy1204-create.github.io/lakatosgabor/">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:url" content="https://vargagyorgy1204-create.github.io/lakatosgabor/">
+<meta property="og:title" content="Lakatos Gábor — Barber Budapest">
+<meta property="og:description" content="Lakatos Gábor barber, Budapest: koncepció weboldal fiktív adatokkal. Szolgáltatások, galéria és online időpontfoglalás bemutatója.">
+<meta property="og:image" content="https://vargagyorgy1204-create.github.io/lakatosgabor/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Borbélyszerszámok, rajta a felirat: Lakatos Gábor — koncepció">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="img/hero-poster.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bebas-neue-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Recording mode: activate with ?record=1 in the URL or localStorage.recordMode='1'.
      Runs first/inline so html.recording-mode is set before first paint (no flash of
      normal timing). Safe to delete this snippet + recording-mode.css + recording-mode.js
@@ -20,10 +36,12 @@
 })();
 </script>
 <link rel="stylesheet" href="recording-mode.css">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<!-- Poppins for modern logo -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 <style>
+/* Saját tárhelyű betűtípusok (SIL OFL, lásd fonts/) */
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bebas-neue-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bebas-neue-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
   --black:#0A0A0A;--dark:#141414;--card:#1C1C1C;--surface:#232323;
@@ -62,7 +80,7 @@ nav.scrolled{background:rgba(14,14,14,0.88);box-shadow:0 12px 40px rgba(0,0,0,0.
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,0.55) 0%,rgba(10,10,10,0.72) 60%,rgba(10,10,10,0.92) 100%)}
 .hero-content{position:relative;top:35px;z-index:2;text-align:center;padding:0 20px;max-width:800px;margin:0 auto}
 .hero-tag{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--rust);margin-bottom:20px;display:block}
-.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,14vw,120px);line-height:0.88;letter-spacing:2px;color:var(--white);margin-bottom:8px}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(64px,14vw,120px);line-height:0.88;letter-spacing:2px;color:var(--white);margin-bottom:8px}
 .hero-letter{display:inline-block;opacity:0;animation:clarify var(--letter-duration,.8s) var(--letter-delay,0s) ease-out forwards}
 .hero-letter.accent{background:linear-gradient(120deg,var(--rust) 15%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-letter.accent-acute{line-height:1.05;vertical-align:baseline}
@@ -310,6 +328,11 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
   .social-grid{gap:8px}
   .social-btn{padding:9px 14px;font-size:10px}
 }
+
+/* Telefonon és csökkentett mozgásnál a hero azonnal látható (nem késlelteti az LCP-t) */
+@media (max-width:768px), (prefers-reduced-motion:reduce){
+  .hero-letter,.hero-actions,.social-btn{opacity:1;animation:none}
+}
 </style>
 </head>
 <body>
@@ -317,7 +340,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
 <!-- NAV -->
 <nav>
   <a href="#hero" class="nav-logo">
-    <img src="logoLakatos-removebg-preview.png" alt="Lakatos Barber">
+    <img src="img/logo-280.webp" srcset="img/logo-180.webp 180w, img/logo-280.webp 280w, img/logo-500.webp 500w" sizes="90px" width="500" height="500" alt="Lakatos Barber">
   </a>
     <div class="nav-links">
     <a href="#about">Rólam</a>
@@ -342,18 +365,15 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
   <a href="#booking" class="mob-book-btn">Időpontot foglalok</a>
 </div>
 
+<main>
 <!-- HERO -->
 <section id="hero">
-  <!-- ВІДЕО: замініть src на свій файл або залиште посилання Pexels -->
-  <!-- Безкоштовне відео: https://www.pexels.com/search/videos/barber%20shop/ -->
-  <video class="hero-video" autoplay muted loop playsinline poster="">
-    <source src="7697544-hd_1920_1080_30fps.mp4" type="video/mp4">
-  </video>
+  <video class="hero-video" muted loop playsinline preload="none" poster="img/hero-poster.webp" data-src="hero-720.mp4" aria-hidden="true"></video>
   <div class="hero-overlay"></div>
 
   <div class="hero-content">
   <span class="hero-tag"><span class="hero-letter" style="--letter-delay:.2s;--letter-duration:.62s">B</span><span class="hero-letter" style="--letter-delay:.31s;--letter-duration:.74s">u</span><span class="hero-letter" style="--letter-delay:.25s;--letter-duration:.68s">d</span><span class="hero-letter" style="--letter-delay:.43s;--letter-duration:.82s">a</span><span class="hero-letter" style="--letter-delay:.37s;--letter-duration:.7s">p</span><span class="hero-letter" style="--letter-delay:.52s;--letter-duration:.86s">e</span><span class="hero-letter" style="--letter-delay:.48s;--letter-duration:.76s">s</span><span class="hero-letter" style="--letter-delay:.64s;--letter-duration:.9s">t</span></span>
-  <div class="hero-title"><span class="hero-letter" style="--letter-delay:.4s;--letter-duration:.72s">L</span><span class="hero-letter" style="--letter-delay:.54s;--letter-duration:.9s">A</span><span class="hero-letter" style="--letter-delay:.47s;--letter-duration:.78s">K</span><span class="hero-letter" style="--letter-delay:.68s;--letter-duration:1s">A</span><span class="hero-letter" style="--letter-delay:.61s;--letter-duration:.82s">T</span><span class="hero-letter" style="--letter-delay:.79s;--letter-duration:1.05s">O</span><span class="hero-letter" style="--letter-delay:.73s;--letter-duration:.86s">S</span><br><span class="hero-letter accent" style="--letter-delay:.92s;--letter-duration:.95s">G</span><span class="hero-letter accent accent-acute" style="--letter-delay:1.08s;--letter-duration:.78s">Á</span><span class="hero-letter accent" style="--letter-delay:.84s;--letter-duration:1.08s">B</span><span class="hero-letter accent" style="--letter-delay:1.2s;--letter-duration:.88s">O</span><span class="hero-letter accent" style="--letter-delay:1.01s;--letter-duration:1s">R</span></div>
+  <h1 class="hero-title" aria-label="Lakatos Gábor"><span aria-hidden="true"><span class="hero-letter" style="--letter-delay:.4s;--letter-duration:.72s">L</span><span class="hero-letter" style="--letter-delay:.54s;--letter-duration:.9s">A</span><span class="hero-letter" style="--letter-delay:.47s;--letter-duration:.78s">K</span><span class="hero-letter" style="--letter-delay:.68s;--letter-duration:1s">A</span><span class="hero-letter" style="--letter-delay:.61s;--letter-duration:.82s">T</span><span class="hero-letter" style="--letter-delay:.79s;--letter-duration:1.05s">O</span><span class="hero-letter" style="--letter-delay:.73s;--letter-duration:.86s">S</span> <br><span class="hero-letter accent" style="--letter-delay:.92s;--letter-duration:.95s">G</span><span class="hero-letter accent accent-acute" style="--letter-delay:1.08s;--letter-duration:.78s">Á</span><span class="hero-letter accent" style="--letter-delay:.84s;--letter-duration:1.08s">B</span><span class="hero-letter accent" style="--letter-delay:1.2s;--letter-duration:.88s">O</span><span class="hero-letter accent" style="--letter-delay:1.01s;--letter-duration:1s">R</span></span></h1>
   <div class="hero-subtitle"><span class="hero-letter" style="--letter-delay:.62s;--letter-duration:.7s">B</span><span class="hero-letter" style="--letter-delay:.76s;--letter-duration:.84s">a</span><span class="hero-letter" style="--letter-delay:.69s;--letter-duration:.76s">r</span><span class="hero-letter" style="--letter-delay:.88s;--letter-duration:.92s">b</span><span class="hero-letter" style="--letter-delay:.81s;--letter-duration:.72s">e</span><span class="hero-letter" style="--letter-delay:.97s;--letter-duration:.86s">r</span> <span class="hero-letter" style="--letter-delay:1.08s;--letter-duration:.75s">&amp;</span> <span class="hero-letter" style="--letter-delay:1.18s;--letter-duration:.88s">H</span><span class="hero-letter" style="--letter-delay:1.31s;--letter-duration:.74s">a</span><span class="hero-letter" style="--letter-delay:1.24s;--letter-duration:.9s">j</span><span class="hero-letter" style="--letter-delay:1.42s;--letter-duration:.8s">s</span><span class="hero-letter" style="--letter-delay:1.36s;--letter-duration:.78s">t</span><span class="hero-letter" style="--letter-delay:1.53s;--letter-duration:.94s">y</span><span class="hero-letter" style="--letter-delay:1.47s;--letter-duration:.76s">l</span><span class="hero-letter" style="--letter-delay:1.64s;--letter-duration:.86s">i</span><span class="hero-letter" style="--letter-delay:1.58s;--letter-duration:.8s">s</span><span class="hero-letter" style="--letter-delay:1.74s;--letter-duration:.92s">t</span></div>
 
     <div class="hero-actions">
@@ -386,7 +406,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
   <div class="section-container">
     <div class="about-grid">
       <div class="about-photo">
-        <img src="akatosgabor.png" alt="Lakatos Gábor" style="width:100%;height:100%;object-fit:cover">
+        <img src="img/portrait-800.webp" srcset="img/portrait-480.webp 480w, img/portrait-800.webp 800w, img/portrait-1080.webp 1080w" sizes="(max-width:768px) calc(100vw - 40px), 383px" width="1080" height="1350" loading="lazy" decoding="async" alt="Lakatos Gábor" style="width:100%;height:100%;object-fit:cover">
       </div>
       <div class="about-text">
         <div class="section-eyebrow">Rólam</div>
@@ -396,7 +416,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
         <div class="about-stats">
           <div class="stat-item">
             <div class="stat-num">3+</div>
-            <div class="stat-label">Év tapasztalat</div>
+            <div class="stat-label">Év tapasztalat <span class="sample-tag">(minta)</span></div>
           </div>
           <div class="stat-item">
             <div class="stat-num">800+</div>
@@ -404,7 +424,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
           </div>
           <div class="stat-item">
             <div class="stat-num">3K+</div>
-            <div class="stat-label">Elvégzett vágás</div>
+            <div class="stat-label">Elvégzett vágás <span class="sample-tag">(minta)</span></div>
           </div>
           <div class="stat-item">
             <div class="stat-num">4.9★</div>
@@ -469,31 +489,31 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
     <h2 class="section-title">GALÉRIA</h2>
     <div class="gallery-grid">
       <div class="gallery-item">
-        <img src="gallery/skinfade.png" alt="Skin Fade">
+        <img src="gallery/skinfade-640.webp" srcset="gallery/skinfade-360.webp 360w, gallery/skinfade-640.webp 640w, gallery/skinfade-960.webp 960w, gallery/skinfade-1080.webp 1080w" sizes="(max-width:480px) 90vw, (max-width:768px) 46vw, 475px" width="1080" height="1350" loading="lazy" decoding="async" alt="Skin Fade">
         <div class="gallery-overlay"><span class="gallery-tag">Pompadour Fade</span></div>
       </div>
       <div class="gallery-item">
-        <img src="gallery/klaszikus.png" alt="Klasszikus vágás">
+        <img src="gallery/klaszikus-640.webp" srcset="gallery/klaszikus-360.webp 360w, gallery/klaszikus-640.webp 640w, gallery/klaszikus-960.webp 960w, gallery/klaszikus-1080.webp 1080w" sizes="(max-width:480px) 45vw, (max-width:768px) 23vw, 232px" width="1080" height="1350" loading="lazy" decoding="async" alt="Klasszikus vágás">
         <div class="gallery-overlay"><span class="gallery-tag">Curly Top Fade</span></div>
       </div>
       <div class="gallery-item">
-        <img src="gallery/texturavagas.jpg" alt="Szakáll igazítás" style="object-fit:cover;object-position:50% 20%">
+        <img src="gallery/texturavagas-640.webp" srcset="gallery/texturavagas-360.webp 360w, gallery/texturavagas-640.webp 640w, gallery/texturavagas-848.webp 848w" sizes="(max-width:480px) 45vw, (max-width:768px) 23vw, 232px" width="848" height="1264" loading="lazy" decoding="async" alt="Szakáll igazítás" style="object-fit:cover;object-position:50% 20%">
         <div class="gallery-overlay"><span class="gallery-tag">Curly Crop Fade</span></div>
       </div>
       <div class="gallery-item">
-        <img src="gallery/text.jpg" alt="Textúra vágás">
+        <img src="gallery/text-640.webp" srcset="gallery/text-360.webp 360w, gallery/text-640.webp 640w, gallery/text-960.webp 960w, gallery/text-1280.webp 1280w" sizes="(max-width:480px) 76vw, (max-width:768px) 46vw, 475px" width="1376" height="768" loading="lazy" decoding="async" alt="Textúra vágás">
         <div class="gallery-overlay"><span class="gallery-tag">Crop Fade</span></div>
       </div>
       <div class="gallery-item">
-        <img src="gallery/blondin.png" alt="Fade">
+        <img src="gallery/blondin-640.webp" srcset="gallery/blondin-360.webp 360w, gallery/blondin-640.webp 640w, gallery/blondin-940.webp 940w" sizes="(max-width:480px) 90vw, 250px" width="940" height="788" loading="lazy" decoding="async" alt="Fade">
         <div class="gallery-overlay"><span class="gallery-tag">Slick Back Fade</span></div>
       </div>
       <div class="gallery-item">
-        <img src="gallery/szakal3.png" alt="Szakál - Garibaldi Beard" style="object-fit:contain;background:#1C1C1C;transform:scale(2.0)">
+        <img src="gallery/szakal3-640.webp" srcset="gallery/szakal3-360.webp 360w, gallery/szakal3-640.webp 640w, gallery/szakal3-940.webp 940w" sizes="(max-width:480px) 100vw, 500px" width="940" height="788" loading="lazy" decoding="async" alt="Szakál - Garibaldi Beard" style="object-fit:contain;background:#1C1C1C;transform:scale(2.0)">
         <div class="gallery-overlay"><span class="gallery-tag">Szakál - Garibaldi Beard</span></div>
       </div>
       <div class="gallery-item">
-        <img src="gallery/kroptop.jpg" alt="Crop Top">
+        <img src="gallery/kroptop-640.webp" srcset="gallery/kroptop-360.webp 360w, gallery/kroptop-640.webp 640w, gallery/kroptop-848.webp 848w" sizes="(max-width:480px) 45vw, (max-width:768px) 23vw, 232px" width="848" height="1264" loading="lazy" decoding="async" alt="Crop Top">
         <div class="gallery-overlay"><span class="gallery-tag">Textured Quiff Fade</span></div>
       </div>
     </div>
@@ -680,7 +700,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
         </p>
         <p>
           <strong>Email:</strong><br>
-          info@example.hu
+          info@example.com
         </p>
         <table class="hours-table">
           <tr><td>Hétfő – Péntek</td><td><strong>09:00 – 19:00</strong></td></tr>
@@ -692,9 +712,11 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo"><img src="logoLakatos-removebg-preview.png" alt="Lakatos Barber"></div>
+  <div class="footer-logo"><img src="img/logo-280.webp" srcset="img/logo-180.webp 180w, img/logo-280.webp 280w, img/logo-500.webp 500w" sizes="140px" width="500" height="500" loading="lazy" alt="Lakatos Barber"></div>
   <div class="footer-sub">Barber &amp; Hajstylist · Budapest</div>
   <div class="footer-social">
     <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook">
@@ -1037,6 +1059,16 @@ window.addEventListener('scroll',()=>{
     }
   });
 })();
+
+// Hero videó: csökkentett mozgásnál vagy adatforgalom-csökkentésnél csak a poszter marad
+window.addEventListener('load',()=>{
+  const video=document.querySelector('.hero-video');
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData=navigator.connection&&navigator.connection.saveData;
+  if(!video||reduceMotion||saveData) return;
+  video.src=video.dataset.src;
+  video.play().catch(()=>{});
+});
 
 // Hamburger menu
 (function(){
