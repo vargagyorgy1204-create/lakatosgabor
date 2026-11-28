@@ -71,6 +71,7 @@
         marqueeVelocity();
         sections();
         footerParallax();
+        footerReveal();
         watchHeight();
         if(mouse) return loadScript('vendor/lenis.min.js').then(smoothScroll);
       })
@@ -209,7 +210,9 @@
     const drift=()=>window.innerWidth*(phone?.22:.18);
     gsap.fromTo('.hero-first',{x:0,opacity:1},{x:()=>-drift(),opacity:0,ease:'none',scrollTrigger:{...scrub,end:'75% top',invalidateOnRefresh:true}});
     gsap.fromTo('.hero-second',{x:0,opacity:1},{x:drift,opacity:0,ease:'none',scrollTrigger:{...scrub,end:'75% top',invalidateOnRefresh:true}});
-    gsap.fromTo('.hero-tag,.hero-subtitle,.hero-actions .cta-btn',{opacity:1},{opacity:.15,ease:'none',scrollTrigger:{...scrub}});
+    gsap.fromTo('.hero-tag,.hero-subtitle',{opacity:1},{opacity:.15,ease:'none',scrollTrigger:{...scrub}});
+    // icons and main button fade and drift up together
+    gsap.fromTo('.hero-actions',{opacity:1,y:0},{opacity:.15,y:phone?-18:-36,ease:'none',scrollTrigger:{...scrub}});
   }
 
   /* ── section reveals: replay every time a block comes back into view ── */
@@ -242,9 +245,28 @@
     gsap.fromTo(seen,{x:phone?60:120,opacity:0},{x:0,opacity:1,duration:.8,ease:'power3.out',stagger:.07,overwrite:true,clearProps:'opacity,transform'});
   }
 
+  // footer: logo rises, then the tagline, then the icons one by one with their ring
+  function riseFooter(item){
+    const[logo,tagline,icons]=item.footer;
+    const timeline=gsap.timeline()
+      .to(logo,{opacity:1,y:0,duration:.6,ease:'power3.out'},0)
+      .to(tagline,{opacity:1,y:0,duration:.6,ease:'power3.out'},.1);
+    icons.forEach((icon,i)=>{
+      const at=.28+i*.06;
+      timeline.to(icon,{opacity:1,y:0,scale:1,duration:.45,ease:'expo.out'},at)
+        .add(()=>icon.classList.add('land'),at+.2);
+    });
+  }
+  function footerReveal(){
+    const brand=document.querySelector('.footer-brand');
+    watch({node:brand,footer:[brand.querySelector('.footer-logo'),brand.querySelector('.footer-sub'),Array.from(brand.querySelectorAll('.social-in'))]});
+  }
+
   function showItem(item,delay){
     const{node,img,title}=item;
-    if(item.card){
+    if(item.footer){
+      riseFooter(item);
+    }else if(item.card){
       cutCard(item);
     }else if(item.cards){
       slideCards(item);
@@ -269,6 +291,14 @@
   function resetItem(item){
     item.shown=false;
     const{node,img,title}=item;
+    if(item.footer){
+      const[logo,tagline,icons]=item.footer;
+      gsap.killTweensOf([logo,tagline,...icons]);
+      icons.forEach(icon=>icon.classList.remove('land'));
+      gsap.set([logo,tagline],{opacity:0,y:phone?18:32});
+      gsap.set(icons,{opacity:0,y:16,scale:.8});
+      return;
+    }
     if(item.card){
       const parts=[...item.card.halves,item.card.blade,...item.card.content];
       gsap.killTweensOf(parts);
