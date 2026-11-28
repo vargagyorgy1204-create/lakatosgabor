@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="hu" class="motion">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,6 +35,7 @@
     var on=qs.get('record')==='1'||localStorage.getItem('recordMode')==='1';
     if(!on) return;
     document.documentElement.classList.add('recording-mode');
+    document.documentElement.classList.remove('motion'); // felvételhez a korábbi, kiszámítható időzítés
     var css=document.createElement('link');
     css.rel='stylesheet';css.href='recording-mode.css';
     document.head.appendChild(css);
@@ -349,6 +350,87 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .reveal,.service-card.reveal,.about-text.reveal .stat-item,.gallery-item.reveal .gallery-overlay,#reviews .review-card.reveal{opacity:1!important;transform:none!important}
 }
+
+/* ═══════════ MOTION (kísérlet) — visszaállítás: vegye le a <html class="motion"> osztályt ═══════════ */
+.word-strip,.book-bar{display:none}
+
+/* hero: lassú kicsinyítés, asztali gépen a név soronként emelkedik elő */
+@media (prefers-reduced-motion:no-preference){
+  html.motion .hero-video{animation:hero-zoom 2.4s cubic-bezier(.16,1,.3,1) both}
+}
+@keyframes hero-zoom{from{scale:1.08}to{scale:1}}
+@media (min-width:769px) and (prefers-reduced-motion:no-preference){
+  html.motion .hero-title br{display:none}
+  html.motion .hero-title .hero-letter{opacity:1;animation:none}
+  html.motion .hero-line{display:block;overflow:hidden;padding:.16em .06em .03em;margin:-.16em -.06em -.03em}
+  html.motion .hero-line-in{display:block;animation:line-up .9s cubic-bezier(.16,1,.3,1) both}
+  html.motion .hero-line+br+.hero-line .hero-line-in{animation-delay:.08s}
+}
+@keyframes line-up{from{transform:translateY(112%)}to{transform:translateY(0)}}
+
+/* óriás feliratsor a hero és a Rólam között */
+html.motion .word-strip{display:block;position:relative;background:var(--black);border-block:1px solid var(--border)}
+html.motion .word-marquee{overflow:hidden;padding:22px 0 18px}
+.word-track{display:flex;width:max-content;will-change:transform}
+.word-group{display:flex;align-items:center;flex-shrink:0}
+.word-group i{font-style:normal;font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,10vw,128px);line-height:1;letter-spacing:3px;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(245,240,232,.38)}
+.word-group i::before{content:attr(data-w)}
+.word-group b{width:12px;height:12px;border-radius:50%;background:var(--rust);margin:0 clamp(20px,3vw,44px);flex-shrink:0}
+.motion-toggle{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.motion-toggle .icon-play,.motion-toggle.is-paused .icon-pause{display:none}
+.motion-toggle.is-paused .icon-play{display:block}
+.reviews-btn.motion-toggle svg{stroke-width:1.75}
+.word-toggle{position:absolute;right:12px;bottom:-22px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--cream)}
+.icon{width:18px;height:18px;stroke:currentColor;flex-shrink:0}
+.icon--lg{width:30px;height:30px}
+
+/* hangulat: finom szemcse, meleg fények, halvány háttérfeliratok */
+html.motion.motion-ready body::after{content:'';position:fixed;inset:0;z-index:98;pointer-events:none;opacity:.04;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html.motion #about{background-image:radial-gradient(620px circle at 100% 0%,rgba(200,96,42,.13),transparent 70%)}
+html.motion #services{background-image:radial-gradient(560px circle at 0% 100%,rgba(200,96,42,.12),transparent 70%)}
+html.motion #gallery{background-image:radial-gradient(640px circle at 0% 0%,rgba(201,168,76,.09),transparent 70%)}
+html.motion #reviews{background-image:radial-gradient(520px circle at 100% 100%,rgba(200,96,42,.13),transparent 70%)}
+html.motion #booking{background-image:radial-gradient(700px circle at 50% 0%,rgba(200,96,42,.10),transparent 70%)}
+html.motion #location{background-image:radial-gradient(560px circle at 100% 100%,rgba(201,168,76,.09),transparent 70%)}
+html.motion main>section:not(#hero){position:relative;overflow:clip}
+html.motion .section-container{position:relative;z-index:1}
+.bg-word{will-change:transform;position:absolute;top:8px;right:-.04em;pointer-events:none;font-family:'Bebas Neue',sans-serif;font-size:clamp(96px,19vw,250px);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(245,240,232,.09)}
+.bg-word::before{content:attr(data-word)}
+#reviews .bg-word,#booking .bg-word{right:auto;left:-.04em}
+
+/* a régi, lassú átmenetek kikapcsolása a GSAP elől */
+html.motion .about-photo img{transform:none;transition:none}
+html.motion .gallery-overlay{transform:none;transition:none}
+html.motion .gallery-item img{transition:scale .7s cubic-bezier(.16,1,.3,1)}
+.gallery-tag{display:block}
+
+/* szolgáltatások: ikon, narancs vonal, emelkedő ár */
+html.motion .service-card{padding-top:76px}
+html.motion .service-card>.svc-icon{position:absolute;top:28px;left:24px;color:var(--rust-light)}
+html.motion .service-card>.card-line{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--rust);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.service-price{transition:translate .5s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){
+  html.motion .service-card:hover>.card-line{transform:scaleX(1)}
+  html.motion .service-card:hover>.service-price{translate:0 -4px}
+  html.motion .gallery-item:hover img{scale:1.05}
+  html.motion .gallery-tag{transition:translate .5s cubic-bezier(.16,1,.3,1)}
+  html.motion .gallery-item:hover .gallery-tag{translate:0 -8px}
+}
+
+/* vélemények: önműködő görgetés közben nincs rácsra igazítás */
+.reviews-scroll.is-looping{scroll-snap-type:none}
+
+/* sima görgetés (Lenis) alatt a böngésző saját simítása nem kell */
+html.motion.lenis{height:auto;scroll-behavior:auto}
+
+/* telefonon rögzített foglalás-sáv */
+@media (max-width:768px){
+  html.motion{scroll-padding-bottom:90px}
+  html.motion .book-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(14,14,14,.92);border-top:1px solid var(--border);transition:transform .35s ease-out,visibility .35s}
+  html.motion .book-bar.is-hidden{transform:translateY(110%);visibility:hidden}
+  html.motion .book-bar-btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:50px;background:var(--btn);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px}
+  html.motion footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
@@ -389,7 +471,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
 
   <div class="hero-content">
   <span class="hero-tag"><span class="sr-only">Budapest</span><span aria-hidden="true"><span class="hero-letter" style="--letter-delay:.2s;--letter-duration:.62s">B</span><span class="hero-letter" style="--letter-delay:.31s;--letter-duration:.74s">u</span><span class="hero-letter" style="--letter-delay:.25s;--letter-duration:.68s">d</span><span class="hero-letter" style="--letter-delay:.43s;--letter-duration:.82s">a</span><span class="hero-letter" style="--letter-delay:.37s;--letter-duration:.7s">p</span><span class="hero-letter" style="--letter-delay:.52s;--letter-duration:.86s">e</span><span class="hero-letter" style="--letter-delay:.48s;--letter-duration:.76s">s</span><span class="hero-letter" style="--letter-delay:.64s;--letter-duration:.9s">t</span></span></span>
-  <h1 class="hero-title" aria-label="Lakatos Gábor"><span aria-hidden="true"><span class="hero-letter" style="--letter-delay:.4s;--letter-duration:.72s">L</span><span class="hero-letter" style="--letter-delay:.54s;--letter-duration:.9s">A</span><span class="hero-letter" style="--letter-delay:.47s;--letter-duration:.78s">K</span><span class="hero-letter" style="--letter-delay:.68s;--letter-duration:1s">A</span><span class="hero-letter" style="--letter-delay:.61s;--letter-duration:.82s">T</span><span class="hero-letter" style="--letter-delay:.79s;--letter-duration:1.05s">O</span><span class="hero-letter" style="--letter-delay:.73s;--letter-duration:.86s">S</span> <br><span class="hero-letter accent" style="--letter-delay:.92s;--letter-duration:.95s">G</span><span class="hero-letter accent accent-acute" style="--letter-delay:1.08s;--letter-duration:.78s">Á</span><span class="hero-letter accent" style="--letter-delay:.84s;--letter-duration:1.08s">B</span><span class="hero-letter accent" style="--letter-delay:1.2s;--letter-duration:.88s">O</span><span class="hero-letter accent" style="--letter-delay:1.01s;--letter-duration:1s">R</span></span></h1>
+  <h1 class="hero-title" aria-label="Lakatos Gábor"><span aria-hidden="true"><span class="hero-line"><span class="hero-line-in"><span class="hero-letter" style="--letter-delay:.4s;--letter-duration:.72s">L</span><span class="hero-letter" style="--letter-delay:.54s;--letter-duration:.9s">A</span><span class="hero-letter" style="--letter-delay:.47s;--letter-duration:.78s">K</span><span class="hero-letter" style="--letter-delay:.68s;--letter-duration:1s">A</span><span class="hero-letter" style="--letter-delay:.61s;--letter-duration:.82s">T</span><span class="hero-letter" style="--letter-delay:.79s;--letter-duration:1.05s">O</span><span class="hero-letter" style="--letter-delay:.73s;--letter-duration:.86s">S</span></span></span> <br><span class="hero-line"><span class="hero-line-in"><span class="hero-letter accent" style="--letter-delay:.92s;--letter-duration:.95s">G</span><span class="hero-letter accent accent-acute" style="--letter-delay:1.08s;--letter-duration:.78s">Á</span><span class="hero-letter accent" style="--letter-delay:.84s;--letter-duration:1.08s">B</span><span class="hero-letter accent" style="--letter-delay:1.2s;--letter-duration:.88s">O</span><span class="hero-letter accent" style="--letter-delay:1.01s;--letter-duration:1s">R</span></span></span></span></h1>
   <div class="hero-subtitle"><span class="sr-only">Barber &amp; Hajstylist</span><span aria-hidden="true"><span class="hero-letter" style="--letter-delay:.62s;--letter-duration:.7s">B</span><span class="hero-letter" style="--letter-delay:.76s;--letter-duration:.84s">a</span><span class="hero-letter" style="--letter-delay:.69s;--letter-duration:.76s">r</span><span class="hero-letter" style="--letter-delay:.88s;--letter-duration:.92s">b</span><span class="hero-letter" style="--letter-delay:.81s;--letter-duration:.72s">e</span><span class="hero-letter" style="--letter-delay:.97s;--letter-duration:.86s">r</span> <span class="hero-letter" style="--letter-delay:1.08s;--letter-duration:.75s">&amp;</span> <span class="hero-letter" style="--letter-delay:1.18s;--letter-duration:.88s">H</span><span class="hero-letter" style="--letter-delay:1.31s;--letter-duration:.74s">a</span><span class="hero-letter" style="--letter-delay:1.24s;--letter-duration:.9s">j</span><span class="hero-letter" style="--letter-delay:1.42s;--letter-duration:.8s">s</span><span class="hero-letter" style="--letter-delay:1.36s;--letter-duration:.78s">t</span><span class="hero-letter" style="--letter-delay:1.53s;--letter-duration:.94s">y</span><span class="hero-letter" style="--letter-delay:1.47s;--letter-duration:.76s">l</span><span class="hero-letter" style="--letter-delay:1.64s;--letter-duration:.86s">i</span><span class="hero-letter" style="--letter-delay:1.58s;--letter-duration:.8s">s</span><span class="hero-letter" style="--letter-delay:1.74s;--letter-duration:.92s">t</span></span></div>
 
     <div class="hero-actions">
@@ -398,6 +480,16 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
   </div>
 
 </section>
+
+<!-- MOTION: óriás feliratsor (díszítés) -->
+<div class="word-strip">
+  <div class="word-marquee" aria-hidden="true">
+    <div class="word-track">
+      <span class="word-group"><i data-w="FADE"></i><b></b><i data-w="SKIN FADE"></i><b></b><i data-w="SZAKÁLL"></i><b></b><i data-w="BOROTVÁLÁS"></i><b></b><i data-w="KLASSZIKUS VÁGÁS"></i><b></b><i data-w="STYLE"></i><b></b></span>
+      <span class="word-group"><i data-w="FADE"></i><b></b><i data-w="SKIN FADE"></i><b></b><i data-w="SZAKÁLL"></i><b></b><i data-w="BOROTVÁLÁS"></i><b></b><i data-w="KLASSZIKUS VÁGÁS"></i><b></b><i data-w="STYLE"></i><b></b></span>
+    </div>
+  </div>
+</div>
 
 <!-- ABOUT -->
 <section id="about">
@@ -1050,6 +1142,8 @@ window.addEventListener('scroll',()=>{
 
 // ─── SCROLL REVEAL ─────────────────────────────────────
 ;(function(){
+  // Motion módban a motion.js végzi a megjelenítést
+  if(document.documentElement.classList.contains('motion')) return;
   // Single-element targets (eyebrow, title, pairs)
   const singles=[
     '#about .section-eyebrow','#about .section-title',
@@ -1157,7 +1251,7 @@ window.addEventListener('load',()=>{
     ham.setAttribute('aria-expanded',String(open));
     document.body.style.overflow=open?'hidden':'';
     // Nyitott menünél a mögötte lévő tartalom nem fókuszálható
-    document.querySelectorAll('main,footer').forEach(el=>el.inert=open);
+    document.querySelectorAll('main,footer,.book-bar').forEach(el=>el.inert=open);
   };
   ham.addEventListener('click',()=>setMenu(!isOpen()));
   document.addEventListener('keydown',e=>{
@@ -1170,5 +1264,6 @@ window.addEventListener('load',()=>{
   window.matchMedia('(min-width:769px)').addEventListener('change',e=>{if(e.matches) setMenu(false);});
 })();
 </script>
+<script src="motion.js" defer></script>
 </body>
 </html>
