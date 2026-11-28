@@ -24,6 +24,10 @@
 <link rel="preload" href="fonts/bebas-neue-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Motion: env(safe-area-inset-bottom) a foglalás-sávhoz; még az első elrendezés előtt -->
+<script>
+if(document.documentElement.classList.contains('motion')) document.querySelector('meta[name="viewport"]').content+=', viewport-fit=cover';
+</script>
 <!-- Recording mode: activate with ?record=1 in the URL or localStorage.recordMode='1'.
      Runs first/inline so html.recording-mode is set before first paint (no flash of
      normal timing). Safe to delete this snippet + recording-mode.css + recording-mode.js

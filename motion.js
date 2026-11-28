@@ -40,9 +40,9 @@
   }
 
   /* ── sticky booking bar (phones; CSS hides it on wider screens) ───── */
-  (function bookBar(){
-    const viewport=document.querySelector('meta[name="viewport"]');
-    viewport.content+=', viewport-fit=cover'; // env(safe-area-inset-bottom)
+  // Built when the page is idle, so it does not add to the load work
+  const idle=window.requestIdleCallback||(run=>setTimeout(run,200));
+  function bookBar(){
     const bar=el('aside','book-bar',{'aria-label':'Gyors foglalás'});
     const link=el('a','book-bar-btn',{href:'#booking'});
     link.textContent='IDŐPONTOT FOGLALOK';
@@ -51,7 +51,8 @@
     new IntersectionObserver(([entry])=>{
       bar.classList.toggle('is-hidden',entry.isIntersecting);
     }).observe(document.getElementById('booking'));
-  })();
+  }
+  window.addEventListener('load',()=>idle(bookBar,{timeout:2000}));
 
   /* ── everything else starts on the first sign of a visitor ────────── */
   let started=false;
