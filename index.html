@@ -166,6 +166,7 @@ section{padding:90px 40px}
 .service-card.reveal.visible::after{background:#202020}
 @keyframes service-card-reveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 @keyframes service-beam{0%{opacity:0;transform:rotate(0deg)}18%{opacity:1}82%{opacity:1}100%{opacity:0;transform:rotate(360deg)}}
+.svc-icon{display:block;width:48px;height:48px;margin-bottom:16px;color:var(--rust-light);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .service-name{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:var(--h3);line-height:1.1;letter-spacing:.04em;color:var(--white);margin-bottom:8px}
 .service-desc{font-size:var(--text);color:#A8A8A8;line-height:1.6;margin-bottom:20px}
 .service-price{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--rust);line-height:1}
@@ -294,16 +295,37 @@ section{padding:90px 40px}
 .hours-table .closed{color:var(--muted)}
 
 /* FOOTER */
-footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40px;text-align:center}
-.footer-logo{margin-bottom:12px}
-.footer-logo img{height:140px;width:auto;filter:brightness(10)}
-.footer-sub{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
-.footer-social{display:flex;gap:10px;justify-content:center;margin-bottom:24px}
-.footer-social a{width:44px;height:44px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gray);transition:all .2s;border-radius:10px}
-.footer-social a:hover{border-color:var(--rust);color:var(--rust)}
-.footer-copy{font-size:var(--text);color:#9A9A9A;line-height:1.7}
-.footer-copy a{display:inline-block;padding:12px 6px;margin:-12px -6px;color:#fff;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
-.footer-copy a:hover{color:var(--rust)}
+footer{background:var(--dark);border-top:1px solid var(--border);padding:44px 40px 24px;position:relative;overflow:hidden}
+.footer-word{position:absolute;left:50%;bottom:36px;translate:-50% 0;pointer-events:none;font-family:'Bebas Neue',sans-serif;font-size:clamp(110px,24vw,340px);line-height:1;letter-spacing:.02em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(245,240,232,.07)}
+.footer-word::before{content:attr(data-word)}
+.footer-top,.footer-bottom{position:relative;max-width:960px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:1.2fr .8fr 1.2fr;gap:32px;align-items:start;padding-bottom:36px}
+.footer-logo{width:150px;height:64px;display:flex;align-items:center;overflow:hidden}
+.footer-logo img{width:150px;height:150px;filter:brightness(10)}
+.footer-sub{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px;line-height:1.7}
+.footer-nav{display:flex;flex-direction:column;align-items:flex-start}
+.footer-nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);transition:color .2s}
+.footer-nav a:hover{color:var(--rust-light)}
+.footer-info{font-size:14px;line-height:1.8;color:#A8A8A8;text-align:right}
+.footer-hours{margin-bottom:14px}
+.footer-hours div{display:flex;justify-content:flex-end;gap:14px}
+.footer-hours dt{color:var(--muted)}
+.footer-hours dd{color:var(--cream);font-weight:600;min-width:96px}
+.footer-bottom{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;border-top:1px solid var(--border);padding-top:20px}
+.footer-copy,.footer-year{font-size:13px;color:#8C8C8C;line-height:1.6}
+.footer-year{text-align:right}
+.footer-made{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 28px;border:1px solid var(--rust);border-radius:50px;font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--cream);white-space:nowrap;transition:background .25s,color .25s}
+.footer-made:hover{background:var(--btn);color:#fff}
+@media(max-width:768px){
+  .footer-top{grid-template-columns:1fr;justify-items:center;text-align:center;gap:24px}
+  .footer-nav{align-items:center}
+  .footer-info{text-align:center}
+  .footer-hours div{justify-content:center}
+  .footer-hours dd{min-width:0}
+  .footer-bottom{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
+  .footer-made{order:-1}
+  .footer-year{text-align:center}
+}
 
 /* HAMBURGER */
 .hamburger{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;flex-shrink:0;cursor:pointer;background:none;border:none}
@@ -330,7 +352,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
   .about-grid{grid-template-columns:1fr}
   .about-photo{aspect-ratio:4/3}
   .location-grid{grid-template-columns:1fr}
-  footer{padding:20px 20px}
+  footer{padding:36px 20px 24px}
 }
 @media(max-width:480px){
   .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
@@ -413,6 +435,12 @@ html.motion .hero-first{--cut:47%}
   html.motion .nav-book.is-shown{opacity:1;visibility:visible}
   html.motion .nav-book:hover{background:none;color:#fff;transform:none}
   html.motion .nav-book:hover::before{background:var(--btn)}
+  html.motion .hamburger{display:flex;position:absolute;right:16px;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;background:rgba(14,14,14,.65);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:opacity .35s ease-out,visibility .35s,border-color .2s}
+  html.motion .hamburger:hover{border-color:var(--rust)}
+  html.motion .nav-book.is-shown~.hamburger:not(.open){opacity:0;visibility:hidden}
+  html.motion nav:has(.hamburger.open) .nav-links{visibility:hidden}
+  html.motion .mobile-menu{gap:12px}
+  html.motion .mobile-menu a{font-size:34px;line-height:1.3}
 }
 
 /* vélemények: a kártyasáv a képernyő széléig ér, a két szélén puha elhalványulással */
@@ -433,13 +461,14 @@ html.motion .word-marquee{overflow:hidden;padding:22px 0 18px}
 .word-group i{font-style:normal;font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,10vw,128px);line-height:1;letter-spacing:3px;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(245,240,232,.38)}
 .word-group i::before{content:attr(data-w)}
 .word-group b{width:12px;height:12px;border-radius:50%;background:var(--rust);margin:0 clamp(20px,3vw,44px);flex-shrink:0}
-.motion-toggle{display:flex;align-items:center;justify-content:center;cursor:pointer}
-.motion-toggle .icon-play,.motion-toggle.is-paused .icon-pause{display:none}
-.motion-toggle.is-paused .icon-play{display:block}
-.reviews-btn.motion-toggle svg{stroke-width:1.75}
-.word-toggle{position:absolute;right:12px;bottom:-22px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--cream)}
-.icon{width:18px;height:18px;stroke:currentColor;flex-shrink:0}
-.icon--lg{width:30px;height:30px}
+.motion-toggle{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;isolation:isolate}
+html.motion .motion-toggle{border-color:transparent}
+.motion-toggle .logo-b{width:11px;height:19px;background:var(--rust-light);-webkit-mask:url(img/logo-b.png) center/contain no-repeat;mask:url(img/logo-b.png) center/contain no-repeat}
+.motion-toggle::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--rust-light) 0 280deg,rgba(224,112,64,0) 350deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));animation:ring-turn 6s linear infinite}
+.motion-toggle.is-paused .logo-b{background:#8C8C8C}
+.motion-toggle.is-paused::before{animation-play-state:paused;opacity:.3;filter:grayscale(1)}
+@keyframes ring-turn{to{transform:rotate(360deg)}}
+.word-toggle{position:absolute;right:12px;bottom:-22px;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--cream)}
 
 /* hangulat: finom szemcse, meleg fények, halvány háttérfeliratok */
 html.motion.motion-ready body::after{content:'';position:fixed;inset:0;z-index:98;pointer-events:none;opacity:.04;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -461,9 +490,15 @@ html.motion .gallery-overlay{transform:none;transition:none}
 html.motion .gallery-item img{transition:scale .7s cubic-bezier(.16,1,.3,1)}
 .gallery-tag{display:block}
 
-/* szolgáltatások: ikon, narancs vonal, emelkedő ár */
-html.motion .service-card{padding-top:76px}
-html.motion .service-card>.svc-icon{position:absolute;top:28px;left:24px;color:var(--rust-light)}
+/* szolgáltatások: narancs vonal alul, emelkedő ár */
+/* "razor cut" megjelenés: a penge végigsöpör, a kártya két fele a vonalon találkozik */
+html.motion .service-card>.cut-half,html.motion .service-card>.card-blade{position:absolute;left:0;right:0;pointer-events:none;opacity:0}
+html.motion .service-card>.cut-half{background:var(--card);border:1px solid var(--border);height:50%;z-index:0}
+html.motion .service-card>.cut-top{top:0;border-bottom:0;border-radius:16px 16px 0 0}
+html.motion .service-card>.cut-bottom{bottom:0;border-top:0;border-radius:0 0 16px 16px}
+html.motion .service-card>.card-blade{top:calc(50% - 1px);height:2px;z-index:3;transform-origin:left;background:linear-gradient(90deg,transparent,var(--rust-light) 12%,#FFD2A8 50%,var(--rust-light) 88%,transparent);box-shadow:0 0 12px 2px rgba(224,112,64,.65)}
+html.motion .service-card.cutting{background:transparent;border-color:transparent;overflow:visible;transition:none}
+html.motion .service-card.cutting::before,html.motion .service-card.cutting::after{display:none}
 html.motion .service-card>.card-line{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--rust);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.16,1,.3,1)}
 .service-price{transition:translate .5s cubic-bezier(.16,1,.3,1)}
 @media (hover:hover){
@@ -582,36 +617,42 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
     <h2 class="section-title">AMIT KÍNÁLOK</h2>
     <div class="services-grid">
         <div class="service-card">
+        <svg class="svc-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M18 11V6M21 11V6M24 11V6M27 11V6M30 11V6"/><rect x="15" y="11" width="18" height="6" rx="1"/><path d="M17 17h14l-1.6 21.5a4 4 0 0 1-4 3.5h-2.8a4 4 0 0 1-4-3.5Z"/><path d="M24 23v7"/><circle cx="24" cy="35.5" r="1.5"/></svg>
         <h3 class="service-name">Klasszikus Hajvágás</h3>
         <div class="service-desc">Precíz vágás, mosás és formázás — az alap, amit tökéletesen csinálunk.</div>
         <div class="service-price">8 000 Ft</div>
         <div class="service-time">≈ 45 perc</div>
       </div>
       <div class="service-card">
+        <svg class="svc-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 8v12c0 13 6 23 14 23s14-10 14-23V8"/><path d="M15 8v9c0 3 1.5 5 4 5.500M33 8v9c0 3-1.500 5-4 5.500"/><path d="M24 25c-2-3.500-7-3.500-9.500 0-1.500 2-4 2-5.500.500.500 5 6 7 9.500 5 2.500-1.500 4-3 5.500-3s3 1.500 5.500 3c3.500 2 9 0 9.500-5-1.500 1.500-4 1.500-5.500-.500-2.500-3.500-7.500-3.500-9.500 0Z"/><path d="M19 36v2.500M24 37v3M29 36v2.500"/></svg>
         <h3 class="service-name">Szakáll Igazítás</h3>
         <div class="service-desc">Formázás, kontúr, borotválás — a részletek számítanak.</div>
         <div class="service-price">4 000 Ft</div>
         <div class="service-time">≈ 30 perc</div>
       </div>
       <div class="service-card">
+        <svg class="svc-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 7h5v34H6zM11 11h6M11 16h6M11 21h6M11 26h6M11 31h6M11 36h6"/><circle cx="27" cy="37" r="4.500"/><circle cx="40" cy="37" r="4.500"/><path d="M29.700 33.400 40 7M37.300 33.400 27 7"/><circle cx="33.500" cy="23.600" r="1"/></svg>
         <h3 class="service-name">Hajvágás + Szakáll</h3>
         <div class="service-desc">Teljes pakett — hajtól szakállig, egy ülésben, kedvező áron.</div>
         <div class="service-price">10 500 Ft</div>
         <div class="service-time">≈ 70 perc</div>
       </div>
       <div class="service-card">
+        <svg class="svc-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 42h38"/><rect x="6" y="34" width="4" height="4" rx="1"/><rect x="13" y="29" width="4" height="9" rx="1"/><rect x="20" y="23" width="4" height="15" rx="1"/><rect x="27" y="17" width="4" height="21" rx="1"/><rect x="34" y="10" width="4" height="28" rx="1"/></svg>
         <h3 class="service-name">Fade Vágás</h3>
         <div class="service-desc">Skin fade, low, mid, high — bármilyen gradiensben, precízen.</div>
         <div class="service-price">8 500 Ft</div>
         <div class="service-time">≈ 55 perc</div>
       </div>
       <div class="service-card">
+        <svg class="svc-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h27v10H11c-3.500 0-6-2.500-6-6Z"/><path d="M8 13h24"/><path d="M32 14c4 0 5.500 2 8 1s3-3.500 3.500-6"/><circle cx="31.500" cy="18.500" r="2"/><path d="M31 21c-5 8-13 15-23 18.500a2.900 2.900 0 0 0 2 5.400C22 41 31 32 35 21.500"/></svg>
         <h3 class="service-name">Klasszikus Borotválás</h3>
         <div class="service-desc">Forró törülközős, klasszikus borotvával — igazi premium élmény.</div>
         <div class="service-price">3 000 Ft</div>
         <div class="service-time">≈ 40 perc</div>
       </div>
       <div class="service-card">
+        <svg class="svc-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="20" r="11"/><path d="M13.500 17c4 1 9-.500 11.500-5.500 1.500 3.800 5 6 9.800 5.800"/><path d="M13.200 19.500c-3.200-.500-3.200 5.500.800 5M34.800 19.500c3.200-.500 3.200 5.500-.800 5"/><path d="M20 22v1M28 22v1M20.500 26.500c2 1.800 5 1.800 7 0"/><path d="M10 43c1.500-6.500 7-9.500 14-9.500s12.500 3 14 9.500"/></svg>
         <h3 class="service-name">Gyerek Hajvágás</h3>
         <div class="service-desc">14 év alattiaknak, türelmesen és precízen. Szülők szívesen látottak.</div>
         <div class="service-price">2 500 Ft</div>
@@ -861,23 +902,32 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo"><img src="img/logo-280.webp" srcset="img/logo-180.webp 180w, img/logo-280.webp 280w, img/logo-500.webp 500w" sizes="140px" width="500" height="500" loading="lazy" alt="Lakatos Barber"></div>
-  <div class="footer-sub">Barber &amp; Hajstylist · Budapest</div>
-  <div class="footer-social">
-    <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
-      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>
-    </a>
-    <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
-      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-    </a>
-    <a href="https://tiktok.com" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">
-      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-    </a>
-    <a href="https://open.spotify.com" target="_blank" rel="noopener" title="Spotify" aria-label="Spotify">
-      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-    </a>
+  <div class="footer-word" aria-hidden="true" data-word="LAKATOS"></div>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo"><img src="img/logo-280.webp" srcset="img/logo-180.webp 180w, img/logo-280.webp 280w, img/logo-500.webp 500w" sizes="150px" width="500" height="500" loading="lazy" alt="Lakatos Barber"></div>
+      <p class="footer-sub">Barber &amp; hajstylist · Budapest</p>
+    </div>
+    <div class="footer-nav" role="navigation" aria-label="Lábléc menü">
+      <a href="#about">Rólam</a>
+      <a href="#services">Árak</a>
+      <a href="#gallery">Galéria</a>
+      <a href="#booking">Foglalás</a>
+    </div>
+    <div class="footer-info">
+      <dl class="footer-hours">
+        <div><dt>H–P</dt><dd>09:00–19:00</dd></div>
+        <div><dt>Szo</dt><dd>09:00–17:00</dd></div>
+        <div><dt>V</dt><dd>zárva</dd></div>
+      </dl>
+      <p>Minta utca 1., 1000 Budapest (fiktív)<br>+36 30 000 0000<br>info@example.com</p>
+    </div>
   </div>
-  <div class="footer-copy">Ez egy koncepció weboldal, a cég és az adatok fiktívek. Készítette: <a href="https://varbro.pro" target="_blank" rel="noopener">VarBro</a></div>
+  <div class="footer-bottom">
+    <p class="footer-copy">Ez egy koncepció weboldal, a cég és az adatok fiktívek.</p>
+    <a class="footer-made" href="https://varbro.pro" target="_blank" rel="noopener" lang="en">Made by VarBro</a>
+    <p class="footer-year">© 2026</p>
+  </div>
 </footer>
 
 <!-- Recording mode automation hooks (window.__heroReady / __revealSection / __forceRevealAll).
@@ -1301,16 +1351,24 @@ window.addEventListener('load',()=>{
     document.body.style.overflow=open?'hidden':'';
     // Nyitott menünél a mögötte lévő tartalom nem fókuszálható
     document.querySelectorAll('main,footer').forEach(el=>el.inert=open);
+    document.dispatchEvent(new CustomEvent('menu-toggle',{detail:open})); // a sima görgetés megáll
+    if(open) setTimeout(()=>mob.querySelector('a').focus(),60);
   };
+  const close=()=>{setMenu(false);ham.focus();};
   ham.addEventListener('click',()=>setMenu(!isOpen()));
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&isOpen()){setMenu(false);ham.focus();}
+    if(e.key==='Escape'&&isOpen()) close();
   });
   // Link, a menü üres felülete vagy bármi a menün kívül: bezár
   document.addEventListener('click',e=>{
-    if(isOpen()&&!ham.contains(e.target)&&(!mob.contains(e.target)||e.target===mob||e.target.closest('a'))) setMenu(false);
+    if(!isOpen()||ham.contains(e.target)) return;
+    if(e.target.closest('a')) setMenu(false);
+    else if(!mob.contains(e.target)||e.target===mob) close();
   });
-  window.matchMedia('(min-width:769px)').addEventListener('change',e=>{if(e.matches) setMenu(false);});
+  // Motion módban a menü asztali gépen is él; különben szélesítéskor bezárul
+  window.matchMedia('(min-width:769px)').addEventListener('change',e=>{
+    if(e.matches&&isOpen()&&!document.documentElement.classList.contains('motion')) setMenu(false);
+  });
 })();
 </script>
 <script src="motion.js" defer></script>

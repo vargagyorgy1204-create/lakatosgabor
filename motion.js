@@ -55,11 +55,11 @@
     root.classList.add('motion-ready'); // film grain
 
     addAtmosphere();
-    const icons=addIcons();
+    addCardLines();
     if(reduce) return; // everything stays static and visible
 
-    wordMarquee(icons);
-    whenNear(document.getElementById('reviews'),'0px 0px 100% 0px',()=>reviewsMarquee(icons));
+    wordMarquee();
+    whenNear(document.getElementById('reviews'),'0px 0px 100% 0px',reviewsMarquee);
 
     loadScript('vendor/gsap.min.js')
       .then(()=>loadScript('vendor/ScrollTrigger.min.js'))
@@ -82,50 +82,45 @@
 
   /* ── atmosphere: big outlined background words ─────────────────────── */
   function addAtmosphere(){
-    const words={about:'RÓLAM',services:'FADE',gallery:'GALÉRIA',reviews:'STÍLUS',booking:'IDŐPONT',location:'BUDAPEST'};
+    const words={about:'ABOUT',services:'FADE',gallery:'STUDIO',reviews:'STYLE',booking:'IDŐPONT',location:'BUDAPEST'};
     for(const[id,word]of Object.entries(words)){
       document.getElementById(id).prepend(el('div','bg-word',{'aria-hidden':'true','data-word':word}));
     }
   }
 
-  /* ── service icons (Lucide) and the hover line ─────────────────────── */
-  function addIcons(){
-    const names=['scissors','brush','layers','sparkles','pocket-knife','user'];
-    document.querySelectorAll('.service-card').forEach((card,i)=>{
-      card.prepend(el('i','icon icon--lg svc-icon',{'data-lucide':names[i]}));
+  /* ── service cards: hover line ──────────────────────────────────────── */
+  function addCardLines(){
+    document.querySelectorAll('.service-card').forEach(card=>{
       card.append(el('span','card-line',{'aria-hidden':'true'}));
     });
-    const render=()=>window.lucide.createIcons({attrs:{'stroke-width':1.75}});
-    const ready=loadScript('https://unpkg.com/lucide@latest/dist/umd/lucide.js').then(render).catch(()=>{});
-    return {then:run=>ready.then(()=>{run&&run();if(window.lucide)render();})};
   }
 
-  /* ── pause / play button (WCAG 2.2.2) ──────────────────────────────── */
-  function pauseButton(className,what,onChange,icons){
-    const button=el('button',className+' motion-toggle',{type:'button','aria-label':what+' megállítása'});
-    button.append(el('i','icon icon-pause',{'data-lucide':'pause'}),el('i','icon icon-play',{'data-lucide':'play'}));
+  /* ── pause button (WCAG 2.2.2): the logo's B inside a turning ring ──── */
+  function pauseButton(className,onChange){
+    const button=el('button',className+' motion-toggle',{type:'button','aria-label':'Animáció szüneteltetése','aria-pressed':'false'});
+    button.append(el('span','logo-b',{'aria-hidden':'true'}));
     let paused=false;
     button.addEventListener('click',()=>{
       paused=!paused;
       button.classList.toggle('is-paused',paused);
-      button.setAttribute('aria-label',what+(paused?' elindítása':' megállítása'));
+      button.setAttribute('aria-pressed',String(paused));
+      button.setAttribute('aria-label',paused?'Animáció folytatása':'Animáció szüneteltetése');
       onChange(paused);
     });
-    icons.then();
     return button;
   }
 
   /* ── giant word marquee: compositor animation, scroll changes its rate ── */
   const LOOP=45000;
   let words=null;
-  function wordMarquee(icons){
+  function wordMarquee(){
     const strip=document.querySelector('.word-strip');
     const track=strip.querySelector('.word-track');
     words=track.animate([{transform:'translateX(0)'},{transform:'translateX(-50%)'}],{duration:LOOP,iterations:Infinity});
     words.currentTime=LOOP*500; // room to run backwards
     let stopped=false,visible=true;
     const apply=()=>(stopped||!visible)?words.pause():words.play();
-    strip.appendChild(pauseButton('word-toggle','A feliratsor',p=>{stopped=p;apply();},icons));
+    strip.appendChild(pauseButton('word-toggle',p=>{stopped=p;apply();}));
     new IntersectionObserver(([e])=>{visible=e.isIntersecting;apply();}).observe(strip);
   }
   function marqueeVelocity(){
@@ -143,7 +138,7 @@
   }
 
   /* ── reviews: the native scroller moves by itself ──────────────────── */
-  function reviewsMarquee(icons){
+  function reviewsMarquee(){
     const wrap=document.querySelector('.reviews-wrap');
     const scroller=wrap.querySelector('.reviews-scroll');
     const cards=Array.from(scroller.children);
@@ -197,7 +192,9 @@
       hold();if(scroller.scrollLeft>=width) scroller.scrollLeft-=width;
     },{capture:true});
 
-    wrap.querySelector('.reviews-nav').prepend(pauseButton('reviews-btn','A vélemények görgetése',p=>{stopped=p;run();},icons));
+    wrap.querySelector('.reviews-nav').prepend(pauseButton('reviews-btn',p=>{stopped=p;run();}));
+    // the marquee waits while the cards slide in
+    scroller.addEventListener('cards-enter',e=>{holdUntil=performance.now()+e.detail;});
     new IntersectionObserver(([e])=>{visible=e.isIntersecting;run();}).observe(scroller);
   }
 
@@ -218,9 +215,40 @@
   // the layout position: an IntersectionObserver would never see a fully clipped photo.
   const hidden=item=>({opacity:0,y:phone?18:32,...(item.blur?{filter:'blur(6px)'}:{})});
 
+  // cards of a service row start 0.1 s apart
+  function column(card){
+    return Array.from(card.parentElement.children).filter(other=>other.offsetTop===card.offsetTop).indexOf(card);
+  }
+  function cutCard(item){
+    const{node,card}=item;
+    const delay=column(node)*.1;
+    gsap.timeline({delay,onComplete:()=>{node.classList.remove('cutting');gsap.set([...card.halves,card.blade],{opacity:0});gsap.set(card.content,{clearProps:'opacity,transform'});}})
+      .fromTo(card.blade,{scaleX:0,opacity:1},{scaleX:1,duration:.45,ease:'power3.inOut'},0)
+      .to(card.blade,{opacity:0,duration:.25,ease:'power1.in'},.45)
+      // two halves, from above and from below, meet exactly on the line
+      .fromTo(card.halves[0],{y:-28,opacity:0},{y:0,opacity:1,duration:.5,ease:'expo.out'},.2)
+      .fromTo(card.halves[1],{y:28,opacity:0},{y:0,opacity:1,duration:.5,ease:'expo.out'},.2)
+      .to(card.content,{opacity:1,y:0,duration:.6,ease:'power3.out',stagger:.07},.5);
+  }
+  // reviews: the cards on screen slide in from the right, then the marquee goes on
+  function slideCards(item){
+    const cards=Array.from(item.node.querySelectorAll('.review-card'));
+    const seen=cards.filter(c=>{const r=c.getBoundingClientRect();return r.right>0&&r.left-(phone?60:120)<window.innerWidth;});
+    gsap.set(cards.filter(c=>!seen.includes(c)),{clearProps:'opacity,transform'});
+    item.node.querySelector('.reviews-scroll').dispatchEvent(new CustomEvent('cards-enter',{detail:800+seen.length*70}));
+    gsap.fromTo(seen,{x:phone?60:120,opacity:0},{x:0,opacity:1,duration:.8,ease:'power3.out',stagger:.07,overwrite:true,clearProps:'opacity,transform'});
+  }
+
   function showItem(item,delay){
     const{node,img,title}=item;
-    if(title){
+    if(item.card){
+      cutCard(item);
+    }else if(item.cards){
+      slideCards(item);
+    }else if(item.from){
+      // calendar from the left, form from the right, at the same moment
+      gsap.to(node,{x:0,opacity:1,duration:.8,ease:'expo.out',overwrite:true,clearProps:'opacity,transform'});
+    }else if(title){
       // blade first (0.6 s, left to right), then the heading rises: the same everywhere
       gsap.killTweensOf([title.text,title.blade]);
       gsap.timeline({delay})
@@ -238,8 +266,24 @@
   function resetItem(item){
     item.shown=false;
     const{node,img,title}=item;
+    if(item.card){
+      const parts=[...item.card.halves,item.card.blade,...item.card.content];
+      gsap.killTweensOf(parts);
+      node.classList.add('cutting');
+      gsap.set(parts,{opacity:0});
+      gsap.set(item.card.content,{y:16});
+      return;
+    }
+    if(item.cards){
+      const cards=node.querySelectorAll('.review-card');
+      gsap.killTweensOf(cards);
+      gsap.set(cards,{x:phone?60:120,opacity:0});
+      return;
+    }
     gsap.killTweensOf(title?[title.text,title.blade]:img?[node,img]:node);
-    if(title){
+    if(item.from){
+      gsap.set(node,{x:item.from*(phone?40:80),opacity:0});
+    }else if(title){
       gsap.set(title.text,hidden(item));
       gsap.set(title.blade,{opacity:0,scaleX:0});
     }else if(img){
@@ -297,6 +341,14 @@
     watch({node,img,zoom,base:gsap.getProperty(img,'scaleX')||1});
   });
 
+  const cardReveal=cards=>cards.forEach(node=>{
+    const content=Array.from(node.querySelectorAll('.svc-icon,.service-name,.service-desc,.service-price,.service-time'));
+    const halves=[el('span','cut-half cut-top',{'aria-hidden':'true'}),el('span','cut-half cut-bottom',{'aria-hidden':'true'})];
+    const blade=el('span','card-blade',{'aria-hidden':'true'});
+    node.append(...halves,blade);
+    watch({node,card:{content,halves,blade}});
+  });
+
   const notYetSeen=node=>node.getBoundingClientRect().top>window.innerHeight*.85;
   function countUp(){
     document.querySelectorAll('.stat-num').forEach((node,i)=>{
@@ -322,10 +374,14 @@
     const q=selector=>Array.from(document.querySelectorAll(selector));
     const setup={
       about:()=>{reveal(q('#about .section-eyebrow,#about .section-title,.about-text p,.stat-item'));clipReveal(q('.about-photo'),1.15);countUp();},
-      services:()=>reveal(q('#services .section-eyebrow,#services .section-title,.service-card')),
+      services:()=>{reveal(q('#services .section-eyebrow,#services .section-title'));cardReveal(q('.service-card'));},
       gallery:()=>{reveal(q('#gallery .section-eyebrow,#gallery .section-title'));clipReveal(q('.gallery-item'),1.1);},
-      reviews:()=>reveal(q('#reviews .section-eyebrow,#reviews .section-title,.reviews-note,.reviews-wrap')),
-      booking:()=>reveal(q('#booking .section-eyebrow,#booking .section-title,.calendar-wrap,.form-wrap')),
+      reviews:()=>{reveal(q('#reviews .section-eyebrow,#reviews .section-title,.reviews-note'));watch({node:document.querySelector('.reviews-wrap'),cards:true});},
+      booking:()=>{
+        reveal(q('#booking .section-eyebrow,#booking .section-title'));
+        watch({node:document.querySelector('.calendar-wrap'),from:-1});
+        watch({node:document.querySelector('.form-wrap'),from:1});
+      },
       location:()=>reveal(q('#location .section-eyebrow,#location .section-title,.map-wrap,.location-info'))
     };
     for(const[id,run]of Object.entries(setup)){
@@ -354,6 +410,7 @@
   /* ── smooth wheel scrolling, desktop with a mouse only ─────────────── */
   function smoothScroll(){
     const lenis=new Lenis({lerp:.11,anchors:true,allowNestedScroll:true});
+    document.addEventListener('menu-toggle',e=>e.detail?lenis.stop():lenis.start());
     lenis.on('scroll',ScrollTrigger.update);
     gsap.ticker.add(time=>lenis.raf(time*1000));
     gsap.ticker.lagSmoothing(0);
