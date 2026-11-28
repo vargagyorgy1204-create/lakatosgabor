@@ -6,7 +6,7 @@
    To delete for good: this file, vendor/, the CSS section, the
    .word-strip block, the .hero-line wrappers and the <script> tag.
 
-   Nothing is hidden by CSS: elements are hidden only by this script,
+   Nothing below the hero is hidden by CSS: elements are hidden only by this script,
    shortly before they animate in. If a library fails to load, the page
    stays fully visible.
    ═══════════════════════════════════════════════════════════════════ */
@@ -39,20 +39,11 @@
     return node;
   }
 
-  /* ── sticky booking bar (phones; CSS hides it on wider screens) ───── */
-  // Built when the page is idle, so it does not add to the load work
-  const idle=window.requestIdleCallback||(run=>setTimeout(run,200));
-  function bookBar(){
-    const bar=el('aside','book-bar',{'aria-label':'Gyors foglalás'});
-    const link=el('a','book-bar-btn',{href:'#booking'});
-    link.textContent='IDŐPONTOT FOGLALOK';
-    bar.appendChild(link);
-    document.body.appendChild(bar);
-    new IntersectionObserver(([entry])=>{
-      bar.classList.toggle('is-hidden',entry.isIntersecting);
-    }).observe(document.getElementById('booking'));
-  }
-  window.addEventListener('load',()=>idle(bookBar,{timeout:2000}));
+  /* ── header button: only after the hero (the hero has its own) ──────── */
+  const headerCta=document.querySelector('.nav-book');
+  new IntersectionObserver(([entry])=>{
+    headerCta.classList.toggle('is-shown',!entry.isIntersecting);
+  },{rootMargin:'-90px 0px 0px 0px'}).observe(document.getElementById('hero'));
 
   /* ── everything else starts on the first sign of a visitor ────────── */
   let started=false;
@@ -156,12 +147,15 @@
     const wrap=document.querySelector('.reviews-wrap');
     const scroller=wrap.querySelector('.reviews-scroll');
     const cards=Array.from(scroller.children);
-    cards.forEach(card=>{
+    scroller.classList.add('is-looping');
+    // enough copies to fill even a very wide screen while the first set scrolls out
+    const setWidth=scroller.scrollWidth;
+    const copies=Math.ceil(Math.max(window.screen.width,window.innerWidth)/setWidth)+1;
+    for(let n=0;n<copies;n++) cards.forEach(card=>{
       const copy=card.cloneNode(true);
       copy.setAttribute('aria-hidden','true');
       scroller.appendChild(copy);
     });
-    scroller.classList.add('is-looping');
 
     const SPEED=28; // px per second
     let pos=scroller.scrollLeft,written=-1,last=0,frame=0,holdUntil=0;
@@ -207,61 +201,103 @@
     new IntersectionObserver(([e])=>{visible=e.isIntersecting;run();}).observe(scroller);
   }
 
-  /* ── hero: parallax and fade while scrolling away ──────────────────── */
+  /* ── hero: background parallax; the two name lines drift apart ─────── */
   function hero(){
     const section=document.getElementById('hero');
     const scrub={trigger:section,start:'top top',end:'bottom top',scrub:true};
     gsap.to('.hero-video',{y:()=>section.offsetHeight*(phone?.08:.15),ease:'none',scrollTrigger:{...scrub,invalidateOnRefresh:true}});
-    gsap.to('.hero-content',{opacity:.15,y:phone?-16:-40,ease:'none',scrollTrigger:{...scrub}});
+    const drift=()=>window.innerWidth*(phone?.22:.18);
+    gsap.fromTo('.hero-first',{x:0,opacity:1},{x:()=>-drift(),opacity:0,ease:'none',scrollTrigger:{...scrub,end:'75% top',invalidateOnRefresh:true}});
+    gsap.fromTo('.hero-second',{x:0,opacity:1},{x:drift,opacity:0,ease:'none',scrollTrigger:{...scrub,end:'75% top',invalidateOnRefresh:true}});
+    gsap.fromTo('.hero-tag,.hero-subtitle,.hero-actions .cta-btn',{opacity:1},{opacity:.15,ease:'none',scrollTrigger:{...scrub}});
   }
 
-  /* ── section reveals, set up only when a section comes near ────────── */
-  const notYetSeen=node=>node.getBoundingClientRect().top>window.innerHeight*.85;
+  /* ── section reveals: replay every time a block comes back into view ── */
+  // "enter" starts a little inside the viewport; "reset" only once the block is
+  // completely outside it, so nothing flickers at the edges. ScrollTrigger works from
+  // the layout position: an IntersectionObserver would never see a fully clipped photo.
+  const hidden=item=>({opacity:0,y:phone?18:32,...(item.blur?{filter:'blur(6px)'}:{})});
 
+  function showItem(item,delay){
+    const{node,img,title}=item;
+    if(title){
+      // blade first (0.6 s, left to right), then the heading rises: the same everywhere
+      gsap.killTweensOf([title.text,title.blade]);
+      gsap.timeline({delay})
+        .fromTo(title.blade,{scaleX:0,opacity:1},{scaleX:1,duration:.45,ease:'power3.inOut'},0)
+        .to(title.blade,{opacity:0,duration:.25,ease:'power1.in'},.35)
+        .to(title.text,{opacity:1,y:0,...(item.blur?{filter:'blur(0px)'}:{}),duration:.65,ease:'power3.out',clearProps:'opacity,transform,filter'},.4);
+    }else if(img){
+      const radius=getComputedStyle(node).borderTopLeftRadius;
+      gsap.fromTo(node,{clipPath:'inset(100% 0% 0% 0% round '+radius+')'},{clipPath:'inset(0% 0% 0% 0% round '+radius+')',duration:.9,delay,ease:'power3.out',overwrite:true,clearProps:'clipPath'});
+      gsap.fromTo(img,{scale:item.base*item.zoom},{scale:item.base,duration:.9,delay,ease:'expo.out',overwrite:true});
+    }else{
+      gsap.to(node,{opacity:1,y:0,...(item.blur?{filter:'blur(0px)'}:{}),duration:.8,delay,ease:'power3.out',overwrite:true,clearProps:'opacity,transform,filter'});
+    }
+  }
+  function resetItem(item){
+    item.shown=false;
+    const{node,img,title}=item;
+    gsap.killTweensOf(title?[title.text,title.blade]:img?[node,img]:node);
+    if(title){
+      gsap.set(title.text,hidden(item));
+      gsap.set(title.blade,{opacity:0,scaleX:0});
+    }else if(img){
+      gsap.set(node,{clipPath:'inset(100% 0% 0% 0% round '+getComputedStyle(node).borderTopLeftRadius+')'});
+      gsap.set(img,{scale:item.base*item.zoom});
+    }else gsap.set(node,hidden(item));
+  }
+
+  // Blocks that enter in the same frame are staggered. After a jump, blocks that were
+  // only passed by are left waiting, so they do not delay the ones on screen.
+  const queue=new Set();
+  const onScreen=node=>{const r=node.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight;};
+  function flush(){
+    const ready=Array.from(queue).filter(item=>!item.shown&&onScreen(item.node));
+    queue.clear();
+    ready.forEach((item,i)=>{item.shown=true;showItem(item,Math.min(i,5)*.07);});
+  }
+  function play(item){
+    if(item.shown) return;
+    if(!queue.size) requestAnimationFrame(flush);
+    queue.add(item);
+  }
+  function rewind(item){
+    const rect=item.node.getBoundingClientRect();
+    const out=rect.bottom<=0||rect.top>=window.innerHeight;
+    // never hide the block that holds the keyboard focus
+    if(item.shown&&out&&!item.node.contains(document.activeElement)) resetItem(item);
+  }
+
+  function watch(item){
+    const rect=item.node.getBoundingClientRect();
+    item.shown=true;
+    // what is on screen right now stays as it is; the rest waits for its entrance
+    if(rect.top>=window.innerHeight||rect.bottom<=0) resetItem(item);
+    const enter=()=>play(item),leave=()=>rewind(item);
+    ScrollTrigger.create({trigger:item.node,start:'clamp(top 85%)',end:'bottom 10%',onEnter:enter,onEnterBack:enter,onRefresh:self=>{if(self.isActive) enter();}});
+    ScrollTrigger.create({trigger:item.node,start:'top bottom',end:'bottom top',onLeave:leave,onLeaveBack:leave});
+  }
   // Blur only on text: blurring large panels costs a repaint of the whole panel every frame
   const TEXT='.section-eyebrow,.section-title,p';
-  function reveal(nodes){
-    const list=nodes.filter(notYetSeen);
-    if(!list.length) return;
-    gsap.set(list,{opacity:0,y:phone?18:32});
-    const text=phone?[]:list.filter(node=>node.matches(TEXT));
-    if(text.length) gsap.set(text,{filter:'blur(6px)'});
-    ScrollTrigger.batch(list,{
-      start:'clamp(top 85%)',once:true,
-      onEnter:batch=>batch.forEach((node,i)=>gsap.to(node,{
-        opacity:1,y:0,...(text.includes(node)?{filter:'blur(0px)'}:{}),
-        duration:.8,delay:i*.07,ease:'power3.out',
-        clearProps:'opacity,transform,filter'
-      }))
-    });
+  function bladeParts(heading){
+    const wrap=el('span','title-wrap'),text=el('span','title-text'),blade=el('span','blade',{'aria-hidden':'true'});
+    text.append(...heading.childNodes);
+    wrap.append(text,blade);
+    heading.append(wrap);
+    return{text,blade};
   }
+  const reveal=nodes=>nodes.forEach(node=>watch({
+    node,blur:!phone&&node.matches(TEXT),
+    title:node.matches('.section-title')?bladeParts(node):null
+  }));
+  const clipReveal=(frames,zoom)=>frames.forEach(node=>{
+    const img=node.querySelector('img');
+    // the picture keeps its own scale (one gallery photo is already 2x)
+    watch({node,img,zoom,base:gsap.getProperty(img,'scaleX')||1});
+  });
 
-  function clipReveal(frames){
-    const list=frames.filter(notYetSeen);
-    if(!list.length) return;
-    const closed=node=>'inset(100% 0% 0% 0% round '+getComputedStyle(node).borderTopLeftRadius+')';
-    const opened=node=>'inset(0% 0% 0% 0% round '+getComputedStyle(node).borderTopLeftRadius+')';
-    // the picture keeps its own inline scale (one gallery photo is already 2x)
-    const base=new Map(list.map(frame=>{
-      const img=frame.querySelector('img');
-      return [img,gsap.getProperty(img,'scaleX')||1];
-    }));
-    const zoom=frames[0].classList.contains('about-photo')?1.15:1.1;
-    list.forEach(frame=>{
-      const img=frame.querySelector('img');
-      gsap.set(frame,{clipPath:closed(frame)});
-      gsap.set(img,{scale:base.get(img)*zoom});
-    });
-    ScrollTrigger.batch(list,{
-      start:'clamp(top 85%)',once:true,
-      onEnter:batch=>batch.forEach((frame,i)=>{
-        const img=frame.querySelector('img');
-        gsap.fromTo(frame,{clipPath:closed(frame)},{clipPath:opened(frame),duration:.9,delay:i*.07,ease:'power3.out',clearProps:'clipPath'});
-        gsap.to(img,{scale:base.get(img),duration:.9,delay:i*.07,ease:'expo.out'});
-      })
-    });
-  }
-
+  const notYetSeen=node=>node.getBoundingClientRect().top>window.innerHeight*.85;
   function countUp(){
     document.querySelectorAll('.stat-num').forEach((node,i)=>{
       const final=node.textContent;
@@ -285,9 +321,9 @@
   function sections(){
     const q=selector=>Array.from(document.querySelectorAll(selector));
     const setup={
-      about:()=>{reveal(q('#about .section-eyebrow,#about .section-title,.about-text p,.stat-item'));clipReveal(q('.about-photo'));countUp();},
+      about:()=>{reveal(q('#about .section-eyebrow,#about .section-title,.about-text p,.stat-item'));clipReveal(q('.about-photo'),1.15);countUp();},
       services:()=>reveal(q('#services .section-eyebrow,#services .section-title,.service-card')),
-      gallery:()=>{reveal(q('#gallery .section-eyebrow,#gallery .section-title'));clipReveal(q('.gallery-item'));},
+      gallery:()=>{reveal(q('#gallery .section-eyebrow,#gallery .section-title'));clipReveal(q('.gallery-item'),1.1);},
       reviews:()=>reveal(q('#reviews .section-eyebrow,#reviews .section-title,.reviews-note,.reviews-wrap')),
       booking:()=>reveal(q('#booking .section-eyebrow,#booking .section-title,.calendar-wrap,.form-wrap')),
       location:()=>reveal(q('#location .section-eyebrow,#location .section-title,.map-wrap,.location-info'))

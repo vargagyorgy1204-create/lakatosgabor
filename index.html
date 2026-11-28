@@ -24,10 +24,6 @@
 <link rel="preload" href="fonts/bebas-neue-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Motion: env(safe-area-inset-bottom) a foglalás-sávhoz; még az első elrendezés előtt -->
-<script>
-if(document.documentElement.classList.contains('motion')) document.querySelector('meta[name="viewport"]').content+=', viewport-fit=cover';
-</script>
 <!-- Recording mode: activate with ?record=1 in the URL or localStorage.recordMode='1'.
      Runs first/inline so html.recording-mode is set before first paint (no flash of
      normal timing). Safe to delete this snippet + recording-mode.css + recording-mode.js
@@ -53,16 +49,19 @@ if(document.documentElement.classList.contains('motion')) document.querySelector
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 *{margin:0;padding:0;box-sizing:border-box}
+@media(max-width:768px){:root{--text:15px}}
 :root{
   --black:#0A0A0A;--dark:#141414;--card:#1C1C1C;--surface:#232323;
   --rust:#C8602A;--rust-light:#E07040;--gold:#C9A84C;--cream:#E8E0D5;--gray:#888;
   --border:#2A2A2A;--white:#F5F0E8;
   /* WCAG AA: fehér szöveg a --btn színen 5:1; --rust-text sötét háttéren olvasható */
+  /* egységes tipográfiai skála */
+  --text:16px;--h2:clamp(40px,6vw,64px);--h3:24px;
   --btn:#B35222;--btn-hover:#9A451B;--rust-text:#E07040;--muted:#949494;--error:#FF8A75;
 }
 /* Sima görgetés csak betöltés után: közvetlen #horgony-linknél a betűcsere elrontaná a célpontot */
 @media (prefers-reduced-motion:no-preference){html.loaded{scroll-behavior:smooth}}
-body{font-family:'Inter',sans-serif;background:var(--black);color:var(--cream);overflow-x:hidden}
+body{font-synthesis:none;font-family:'Inter',sans-serif;background:var(--black);color:var(--cream);overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 section[id]:not(#hero){scroll-margin-top:40px}
@@ -85,9 +84,9 @@ nav.scrolled{background:rgba(14,14,14,0.88);box-shadow:0 12px 40px rgba(0,0,0,0.
 .nav-logo{display:flex;align-items:center;text-decoration:none}
 .nav-logo img{height:90px;width:auto;filter:brightness(10);margin:-22px 0}
 .nav-links{display:flex;gap:24px;position:absolute;left:50%;transform:translateX(-50%)}
-.nav-links a{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);transition:color .2s}
+.nav-links a{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);transition:color .2s}
 .nav-links a:hover{color:var(--cream)}
-.nav-book{padding:0 30px;height:46px;background:var(--btn);color:white;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:all .2s;border-radius:50px;border:1px solid rgba(255,255,255,.7);line-height:1.3;text-align:center;display:flex;align-items:center;justify-content:center;white-space:normal;max-width:140px}
+.nav-book{padding:0 30px;height:46px;background:var(--btn);color:white;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:all .2s;border-radius:50px;border:1px solid rgba(255,255,255,.7);line-height:1.3;text-align:center;display:flex;align-items:center;justify-content:center;white-space:normal;max-width:140px}
 .nav-book:hover{background:var(--btn-hover);transform:scale(1.04)}
 
 /* HERO */
@@ -95,17 +94,17 @@ nav.scrolled{background:rgba(14,14,14,0.88);box-shadow:0 12px 40px rgba(0,0,0,0.
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,0.55) 0%,rgba(10,10,10,0.72) 60%,rgba(10,10,10,0.92) 100%)}
 .hero-content{position:relative;top:35px;z-index:2;text-align:center;padding:0 20px;max-width:800px;margin:0 auto}
-.hero-tag{font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--rust);margin-bottom:20px;display:block}
+.hero-tag{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:20px;display:block}
 .hero-title{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(64px,14vw,120px);line-height:0.88;letter-spacing:2px;color:var(--white);margin-bottom:8px}
 .hero-letter{display:inline-block;opacity:0;animation:clarify var(--letter-duration,.8s) var(--letter-delay,0s) ease-out forwards}
 .hero-letter.accent{background:linear-gradient(120deg,var(--rust) 15%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-letter.accent-acute{line-height:1.05;vertical-align:baseline}
-.hero-subtitle{font-size:12px;letter-spacing:7px;text-transform:uppercase;color:var(--rust);margin-bottom:40px}
+.hero-subtitle{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);margin-bottom:40px}
 .hero-actions{opacity:0;animation:fadeUp .8s .8s forwards}
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 @keyframes clarify{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
 
-.cta-btn{display:inline-flex;padding:0 40px;height:62px;background:linear-gradient(120deg,var(--btn) 0%,#8A6A1F 100%);color:white;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:4px;text-transform:uppercase;border:1px solid rgba(255,255,255,.62);cursor:pointer;transition:all .2s;border-radius:50px;line-height:1.3;text-align:center;align-items:center;justify-content:center;white-space:normal;position:relative;overflow:hidden;box-shadow:0 0 24px rgba(224,112,64,.65),0 0 52px rgba(200,96,42,.3),inset 0 1px 0 rgba(255,255,255,.28)}
+.cta-btn{display:inline-flex;padding:0 40px;height:62px;background:linear-gradient(120deg,var(--btn) 0%,#8A6A1F 100%);color:white;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.62);cursor:pointer;transition:all .2s;border-radius:50px;line-height:1.3;text-align:center;align-items:center;justify-content:center;white-space:normal;position:relative;overflow:hidden;box-shadow:0 0 24px rgba(224,112,64,.65),0 0 52px rgba(200,96,42,.3),inset 0 1px 0 rgba(255,255,255,.28)}
 .cta-btn::before{content:'';position:absolute;top:0;left:-75%;width:45%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:cta-shimmer 3.5s ease-in-out infinite;pointer-events:none}
 .cta-btn:hover{background:linear-gradient(120deg,var(--btn) 0%,#8A6A1F 100%);transform:scale(1.04);box-shadow:0 0 24px rgba(224,112,64,.65),0 0 52px rgba(200,96,42,.3)}
 .cta-label{white-space:nowrap}
@@ -119,8 +118,8 @@ nav.scrolled{background:rgba(14,14,14,0.88);box-shadow:0 12px 40px rgba(0,0,0,0.
 /* SECTION BASE */
 section{padding:90px 40px}
 .section-container{max-width:960px;margin:0 auto}
-.section-eyebrow{font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--rust);margin-bottom:10px}
-.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,64px);line-height:1;color:var(--white);margin-bottom:24px}
+.section-eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:10px}
+.section-title{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:var(--h2);line-height:1;letter-spacing:.01em;color:var(--white);margin-bottom:24px}
 .section-title.reveal{transition:opacity 1.6s ease-out,transform 1.6s cubic-bezier(.2,.7,.2,1)}
 .divider{width:40px;height:2px;background:var(--gold);margin:16px 0 36px}
 
@@ -135,7 +134,7 @@ section{padding:90px 40px}
 .about-photo img{position:absolute;inset:0;transform:scale(1.08);transition:transform 4.5s cubic-bezier(.2,.7,.2,1)}
 .about-photo.reveal.visible img{transform:scale(1)}
 @keyframes about-photo-shine{0%{opacity:0;transform:translateX(-120%)}35%{opacity:1}100%{opacity:0;transform:translateX(120%)}}
-.about-text p{font-size:14px;line-height:1.85;color:#A0A0A0;margin-bottom:14px}
+.about-text p{font-size:var(--text);line-height:1.7;color:#A0A0A0;margin-bottom:14px}
 .about-text.reveal.visible p{animation:about-text-reveal 1.8s ease-out both}
 .about-text.reveal.visible p:nth-of-type(2){animation-delay:450ms}
 @keyframes about-text-reveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
@@ -167,10 +166,10 @@ section{padding:90px 40px}
 .service-card.reveal.visible::after{background:#202020}
 @keyframes service-card-reveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 @keyframes service-beam{0%{opacity:0;transform:rotate(0deg)}18%{opacity:1}82%{opacity:1}100%{opacity:0;transform:rotate(360deg)}}
-.service-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:var(--white);margin-bottom:8px}
-.service-desc{font-size:12px;color:#A0A0A0;line-height:1.7;margin-bottom:20px}
+.service-name{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:var(--h3);line-height:1.1;letter-spacing:.04em;color:var(--white);margin-bottom:8px}
+.service-desc{font-size:var(--text);color:#A8A8A8;line-height:1.6;margin-bottom:20px}
 .service-price{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--rust);line-height:1}
-.service-time{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.service-time{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 
 /* GALLERY — Bento Grid */
 #gallery{background:var(--dark)}
@@ -190,7 +189,7 @@ section{padding:90px 40px}
 .gallery-overlay::after{content:'';position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);pointer-events:none}
 .gallery-item.reveal.visible .gallery-overlay::after{animation:gallery-shine 2.2s calc(var(--gallery-delay,0ms) + 1s) ease forwards}
 @keyframes gallery-shine{from{transform:translateX(0) skewX(-20deg)}to{transform:translateX(500%) skewX(-20deg)}}
-.gallery-tag{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#fff;font-weight:500}
+.gallery-tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-weight:600}
 
 /* REVIEWS */
 #reviews{background:#111111}
@@ -198,7 +197,7 @@ section{padding:90px 40px}
 #reviews .reveal{transform:translateY(24px);transition:opacity 1.2s ease-out,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 #reviews .reveal.visible{transform:translateY(0)}
 #reviews .section-eyebrow,#reviews .section-title{text-align:right}
-.reviews-note{font-size:13px;color:#A0A0A0;text-align:right;margin:-12px 0 20px}
+.reviews-note{font-size:var(--text);color:#A0A0A0;text-align:right;margin:-12px 0 20px}
 .reviews-wrap{position:relative}
 .reviews-scroll{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 24px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .reviews-scroll::-webkit-scrollbar{display:none}
@@ -206,17 +205,17 @@ section{padding:90px 40px}
 .reviews-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,background .2s;flex-shrink:0}
 .reviews-btn:hover{border-color:var(--rust);background:rgba(200,96,42,.1)}
 .reviews-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.review-card{background:var(--card);border:1px solid var(--rust);padding:28px 26px;border-radius:16px;min-width:290px;max-width:290px;flex-shrink:0;scroll-snap-align:start;display:flex;flex-direction:column;position:relative}
+.review-card{background:var(--card);border:1px solid var(--rust);padding:28px 26px;border-radius:16px;min-width:min(320px,80vw);max-width:min(320px,80vw);flex-shrink:0;scroll-snap-align:start;display:flex;flex-direction:column;position:relative}
 .review-card.reveal{transform:translateY(45px);transition:opacity 1.8s ease-out,transform 1.8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--gallery-delay,0ms)}
 .review-card.reveal.visible{transform:translateY(0)}
 #reviews .review-card.reveal{transform:translateX(50px);transition:opacity 1.2s ease-out,transform 1.2s cubic-bezier(.2,.7,.2,1);transition-delay:var(--gallery-delay,0ms)}
 #reviews .review-card.reveal.visible{transform:translateX(0)}
 .review-quote::before{content:'"'}
 .review-quote{font-family:'Bebas Neue',sans-serif;font-size:80px;color:var(--rust);opacity:.18;line-height:.75;margin-bottom:8px}
-.review-text{font-size:13px;color:#aaa;line-height:1.8;font-style:italic;flex:1;margin-bottom:20px}
+.review-text{font-size:16px;color:#BDBDBD;line-height:1.6;flex:1;margin-bottom:20px}
 .review-footer{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border)}
-.review-avatar{width:40px;height:40px;border-radius:50%;background:rgba(200,96,42,.12);border:1px solid rgba(200,96,42,.28);display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:1px;color:var(--rust-text);font-weight:700;flex-shrink:0}
-.review-name{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--cream);font-weight:500}
+.review-avatar{width:40px;height:40px;border-radius:50%;background:rgba(200,96,42,.12);border:1px solid rgba(200,96,42,.28);display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.06em;color:var(--rust-text);font-weight:600;flex-shrink:0}
+.review-name{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);font-weight:600}
 .review-stars{color:var(--gold);font-size:12px;letter-spacing:2px;margin-top:3px}
 .review-source{font-size:12px;color:var(--muted);margin-top:3px}
 
@@ -231,7 +230,7 @@ section{padding:90px 40px}
 .booking-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;max-width:880px;margin:0 auto}
 .calendar-wrap{background:var(--card);border:1px solid var(--border);padding:20px;border-radius:16px}
 .cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.cal-month{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--white)}
+.cal-month{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:var(--h3);line-height:1.1;letter-spacing:.04em;color:var(--white)}
 .cal-nav{background:none;border:1px solid var(--border);color:var(--cream);width:44px;height:44px;flex-shrink:0;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s;line-height:1;border-radius:8px}
 .cal-nav:hover:not(:disabled){background:var(--rust);border-color:var(--rust)}
 .cal-nav:disabled{opacity:.3;cursor:default}
@@ -245,9 +244,9 @@ section{padding:90px 40px}
 .cal-day.today{border-color:#666}
 .cal-day:disabled{color:#5C5C5C;cursor:not-allowed}
 .cal-day.booked:not(.off){text-decoration:line-through}
-.slots-empty{grid-column:1/-1;text-align:center;padding:20px 0;font-size:12px;color:var(--gray)}
+.slots-empty{grid-column:1/-1;text-align:center;padding:20px 0;font-size:14px;color:var(--gray)}
 .time-wrap{margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
-.time-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:10px}
+.time-label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:10px}
 .time-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .time-slot{min-height:44px;background:var(--surface);border:1px solid var(--border);padding:7px;font-family:inherit;font-size:13px;letter-spacing:1px;text-align:center;cursor:pointer;color:var(--cream);transition:all .2s;border-radius:8px}
 .time-slot:hover:not(:disabled):not(.selected){border-color:var(--rust);color:var(--rust-text)}
@@ -255,26 +254,26 @@ section{padding:90px 40px}
 .time-slot:disabled{color:#5C5C5C;text-decoration:line-through;cursor:not-allowed;border-color:transparent;background:transparent}
 .form-wrap{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--border);padding:20px;border-radius:16px;height:100%}
 .form-group{display:flex;flex-direction:column;gap:6px}
-.form-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gray)}
+.form-label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
 .form-input,.form-select{min-height:44px;background:var(--card);border:1px solid #6E6E6E;color:var(--cream);font-family:'Inter',sans-serif;font-size:16px;width:100%;border-radius:10px;transition:border-color .2s}
 .form-input{padding:10px 12px}
 .form-input:focus,.form-select:focus{border-color:var(--rust-text)}
 .form-select{padding:10px 14px;cursor:pointer;-webkit-appearance:none;appearance:none}
 .form-select option{background:#1C1C1C}
 .form-input[aria-invalid="true"],.form-select[aria-invalid="true"]{border-color:var(--error);border-width:2px}
-.field-error{font-size:13px;color:var(--error);line-height:1.5}
+.field-error{font-size:14px;color:var(--error);line-height:1.5}
 .field-error:empty{display:none}
 #slotError{margin-top:10px}
-.selected-summary{display:none;font-size:12px;color:var(--rust-text);letter-spacing:1px;min-height:16px}
+.selected-summary{display:none;font-size:14px;color:var(--rust-text);min-height:16px}
 .selected-summary:not(:empty){display:block}
-.submit-btn{width:40%;min-width:190px;height:46px;padding:0 30px;background:var(--btn);color:white;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;border:1px solid rgba(255,255,255,.7);cursor:pointer;transition:all .2s;margin:6px auto 0;border-radius:50px;line-height:1.3;text-align:center;display:flex;align-items:center;justify-content:center;white-space:normal}
+.submit-btn{width:40%;min-width:190px;height:46px;padding:0 30px;background:var(--btn);color:white;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.7);cursor:pointer;transition:all .2s;margin:6px auto 0;border-radius:50px;line-height:1.3;text-align:center;display:flex;align-items:center;justify-content:center;white-space:normal}
 .submit-btn:hover{background:var(--btn-hover);transform:scale(1.02)}
-.noscript-note{font-size:13px;color:var(--cream);text-align:center;margin-bottom:20px}
+.noscript-note{font-size:var(--text);color:var(--cream);text-align:center;margin-bottom:20px}
 .booking-confirm{display:none;background:var(--card);border:1px solid var(--rust);padding:32px;text-align:center;border-radius:16px}
 .booking-confirm.show{display:block}
 .confirm-check{font-size:36px;color:var(--rust);margin-bottom:10px}
-.confirm-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;color:var(--white)}
-.confirm-sub{font-size:12px;color:var(--gray);margin-top:6px;line-height:1.6;overflow-wrap:anywhere}
+.confirm-title{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:var(--h3);line-height:1.1;letter-spacing:.04em;color:var(--white)}
+.confirm-sub{font-size:var(--text);color:var(--gray);margin-top:6px;line-height:1.6;overflow-wrap:anywhere}
 
 /* LOCATION */
 #location{background:#111111}
@@ -285,24 +284,24 @@ section{padding:90px 40px}
 .map-wrap{border-radius:16px;overflow:hidden;border:1px solid var(--border);min-height:360px}
 .map-wrap iframe{width:100%;height:100%;display:block;min-height:360px;filter:grayscale(1) brightness(.75) contrast(1.1)}
 .location-info{background:var(--card);border:1px solid var(--rust);padding:28px;border-radius:16px}
-.location-info p{font-size:13px;color:#999;line-height:1.85;margin-bottom:10px}
-.location-info strong{color:var(--cream);font-weight:500}
+.location-info p{font-size:var(--text);color:#A8A8A8;line-height:1.7;margin-bottom:10px}
+.location-info strong{color:var(--cream);font-weight:600}
 .hours-table{width:100%;margin-top:20px;border-collapse:collapse}
 .hours-table tr{border-bottom:1px solid var(--border)}
 .hours-table tr:last-child{border-bottom:none}
-.hours-table td{padding:10px 0;font-size:12px;color:var(--gray)}
-.hours-table td:last-child{text-align:right;color:var(--cream);font-weight:500}
+.hours-table td{padding:10px 0;font-size:var(--text);color:var(--gray)}
+.hours-table td:last-child{text-align:right;color:var(--cream);font-weight:600}
 .hours-table .closed{color:var(--muted)}
 
 /* FOOTER */
 footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40px;text-align:center}
 .footer-logo{margin-bottom:12px}
 .footer-logo img{height:140px;width:auto;filter:brightness(10)}
-.footer-sub{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+.footer-sub{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
 .footer-social{display:flex;gap:10px;justify-content:center;margin-bottom:24px}
 .footer-social a{width:44px;height:44px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gray);transition:all .2s;border-radius:10px}
 .footer-social a:hover{border-color:var(--rust);color:var(--rust)}
-.footer-copy{font-size:12px;color:#9A9A9A;letter-spacing:.5px;line-height:1.7}
+.footer-copy{font-size:var(--text);color:#9A9A9A;line-height:1.7}
 .footer-copy a{display:inline-block;padding:12px 6px;margin:-12px -6px;color:#fff;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
 .footer-copy a:hover{color:var(--rust)}
 
@@ -356,21 +355,75 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:20px 40
 }
 
 /* ═══════════ MOTION (kísérlet) — visszaállítás: vegye le a <html class="motion"> osztályt ═══════════ */
-.word-strip,.book-bar{display:none}
+.word-strip,.hero-copy{display:none}
 
 /* hero: lassú kicsinyítés, asztali gépen a név soronként emelkedik elő */
 @media (prefers-reduced-motion:no-preference){
   html.motion .hero-video{animation:hero-zoom 2.4s cubic-bezier(.16,1,.3,1) both}
 }
 @keyframes hero-zoom{from{scale:1.08}to{scale:1}}
-@media (min-width:769px) and (prefers-reduced-motion:no-preference){
-  html.motion .hero-title br{display:none}
-  html.motion .hero-title .hero-letter{opacity:1;animation:none}
-  html.motion .hero-line{display:block;overflow:hidden;padding:.16em .06em .03em;margin:-.16em -.06em -.03em}
-  html.motion .hero-line-in{display:block;animation:line-up .9s cubic-bezier(.16,1,.3,1) both}
-  html.motion .hero-line+br+.hero-line .hero-line-in{animation-delay:.08s}
+/* hero "razor cut": a teljes bevezető 1,8 mp-en belül */
+html.motion .hero-title br{display:none}
+html.motion .hero-line{display:block;position:relative;width:max-content;margin:0 auto}
+html.motion .hero-line-in{display:block}
+html.motion .hero-title,html.motion .hero-title .hero-letter{font-kerning:none}
+html.motion .hero-letter,html.motion .hero-actions{opacity:1;animation:none}
+
+@media (prefers-reduced-motion:no-preference){
+  /* a vékony narancs vonal végigsöpör a név közepén */
+  html.motion .hero-first::after{content:'';position:absolute;z-index:2;left:-12%;right:-12%;top:calc(var(--cut) - 1px);height:2px;background:linear-gradient(90deg,transparent,var(--rust-light) 12%,#FFD2A8 50%,var(--rust-light) 88%,transparent);box-shadow:0 0 12px 2px rgba(224,112,64,.65);transform-origin:left;opacity:0;pointer-events:none;animation:razor-line 1.2s cubic-bezier(.65,0,.25,1) .05s both}
+  /* szálcsiszolt fém csillanása: széles, puha átmenet, egyszer fut végig a GÁBOR-on */
+  html.motion .hero-sheen{display:block;position:absolute;left:0;right:0;top:-.2em;padding-top:.2em;pointer-events:none;color:transparent;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(103deg,transparent 0%,rgba(255,236,210,.10) 18%,rgba(255,240,220,.34) 33%,rgba(255,236,210,.20) 41%,rgba(255,247,236,.62) 50%,rgba(255,236,210,.28) 57%,rgba(255,243,226,.42) 64%,rgba(255,236,210,.10) 82%,transparent 100%);background-size:85% 100%;background-repeat:no-repeat;opacity:0;animation:razor-sheen .75s cubic-bezier(.45,.05,.35,1) both}
 }
-@keyframes line-up{from{transform:translateY(112%)}to{transform:translateY(0)}}
+html.motion .hero-first{--cut:47%}
+
+/* asztali gépen a LAKATOS két fele a vonalon találkozik */
+@media (min-width:769px) and (prefers-reduced-motion:no-preference){
+  html.motion .hero-first .hero-line-in{animation:razor-top .6s cubic-bezier(.16,1,.3,1) .32s both}
+  html.motion .hero-cut{display:block;position:absolute;inset:0;animation:razor-bottom .6s cubic-bezier(.16,1,.3,1) .32s both}
+  html.motion .hero-tag{animation:hero-fade .6s ease-out .2s both}
+  html.motion .hero-second .hero-line-in{animation:hero-up .55s cubic-bezier(.16,1,.3,1) .65s both}
+  html.motion .hero-sheen{animation-delay:1.05s}
+  html.motion .hero-subtitle{animation:hero-fade .6s ease-out .85s both}
+  html.motion .hero-subtitle .hero-letter{animation:razor-track .8s cubic-bezier(.16,1,.3,1) .85s both}
+  html.motion .hero-actions{animation:hero-up .55s cubic-bezier(.16,1,.3,1) 1.25s both}
+}
+/* telefonon a szöveg azonnal látszik; csak a vonal és a csillanás mozog */
+@media (max-width:768px){
+  html.motion .hero-sheen{animation-delay:.55s}
+}
+@keyframes razor-line{0%{opacity:1;transform:scaleX(0)}45%{opacity:1;transform:scaleX(1)}70%{opacity:1}100%{opacity:0;transform:scaleX(1)}}
+/* a végén a felső fél a teljes betűt mutatja, a másolat eltűnik: nem marad varrat */
+@keyframes razor-top{0%{opacity:0;transform:translateY(-.42em);clip-path:inset(-20% -5% calc(100% - var(--cut)) -5%)}25%{opacity:1}99%{clip-path:inset(-20% -5% calc(100% - var(--cut)) -5%)}100%{opacity:1;transform:translateY(0);clip-path:inset(-20% -5% -20% -5%)}}
+@keyframes razor-bottom{0%{opacity:0;transform:translateY(.42em);clip-path:inset(var(--cut) -5% -20% -5%)}25%{opacity:1}99%{opacity:1;clip-path:inset(var(--cut) -5% -20% -5%)}100%{opacity:0;transform:translateY(0);clip-path:inset(var(--cut) -5% -20% -5%)}}
+@keyframes razor-sheen{0%{opacity:0;background-position:-560% 0}15%,85%{opacity:.85}100%{opacity:0;background-position:660% 0}}
+@keyframes razor-track{from{transform:translateX(calc(var(--d) * .34em))}to{transform:translateX(0)}}
+@keyframes hero-fade{from{opacity:0}to{opacity:1}}
+@keyframes hero-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* szakaszcímek: ugyanaz a narancs "penge" söpör végig alattuk, majd a cím felemelkedik */
+.title-wrap{display:inline-block;position:relative}
+.title-text{display:inline-block}
+.blade{position:absolute;left:0;right:0;bottom:-7px;height:2px;pointer-events:none;opacity:0;transform-origin:left;background:linear-gradient(90deg,transparent,var(--rust-light) 12%,#FFD2A8 50%,var(--rust-light) 88%,transparent);box-shadow:0 0 12px 2px rgba(224,112,64,.65)}
+
+/* fejléc gomb: a hero alatt rejtve, utána kisebb körvonalas gombként jelenik meg (telefonon csak a menüben) */
+@media (min-width:769px) and (scripting:enabled){
+  html.motion .nav-book{position:relative;isolation:isolate;height:44px;padding:0 20px;background:none;border:0;color:var(--cream);opacity:0;visibility:hidden;transition:opacity .35s ease-out,visibility .35s,color .25s}
+  html.motion .nav-book::before{content:'';position:absolute;inset:5px 0;z-index:-1;border:1px solid var(--rust);border-radius:50px;background:transparent;transition:background .25s}
+  html.motion .nav-book.is-shown{opacity:1;visibility:visible}
+  html.motion .nav-book:hover{background:none;color:#fff;transform:none}
+  html.motion .nav-book:hover::before{background:var(--btn)}
+}
+
+/* vélemények: a kártyasáv a képernyő széléig ér, a két szélén puha elhalványulással */
+html.motion #reviews{padding-inline:0}
+html.motion #reviews .section-container{max-width:none}
+html.motion #reviews .section-eyebrow,html.motion #reviews .section-title,html.motion #reviews .reviews-note,html.motion #reviews .reviews-nav{width:min(960px,100% - 40px);margin-inline:auto}
+html.motion .reviews-scroll{--fade:clamp(28px,9vw,180px);padding-inline:max(20px,calc(50% - 480px));-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
+html.motion .reviews-scroll.is-looping{padding-inline:0}
+/* a maszk a fókuszkeretet is levágná, ezért a szülőn rajzoljuk ki */
+html.motion .reviews-scroll:focus-visible{outline:none}
+html.motion .reviews-wrap:has(.reviews-scroll:focus-visible){outline:2px solid var(--gold);outline-offset:-2px}
 
 /* óriás feliratsor a hero és a Rólam között */
 html.motion .word-strip{display:block;position:relative;background:var(--black);border-block:1px solid var(--border)}
@@ -427,14 +480,6 @@ html.motion .service-card>.card-line{position:absolute;left:0;right:0;bottom:0;h
 /* sima görgetés (Lenis) alatt a böngésző saját simítása nem kell */
 html.motion.lenis{height:auto;scroll-behavior:auto}
 
-/* telefonon rögzített foglalás-sáv */
-@media (max-width:768px){
-  html.motion{scroll-padding-bottom:90px}
-  html.motion .book-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(14,14,14,.92);border-top:1px solid var(--border);transition:transform .35s ease-out,visibility .35s}
-  html.motion .book-bar.is-hidden{transform:translateY(110%);visibility:hidden}
-  html.motion .book-bar-btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:50px;background:var(--btn);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px}
-  html.motion footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
-}
 </style>
 </head>
 <body>
@@ -475,8 +520,8 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
 
   <div class="hero-content">
   <span class="hero-tag"><span class="sr-only">Budapest</span><span aria-hidden="true"><span class="hero-letter" style="--letter-delay:.2s;--letter-duration:.62s">B</span><span class="hero-letter" style="--letter-delay:.31s;--letter-duration:.74s">u</span><span class="hero-letter" style="--letter-delay:.25s;--letter-duration:.68s">d</span><span class="hero-letter" style="--letter-delay:.43s;--letter-duration:.82s">a</span><span class="hero-letter" style="--letter-delay:.37s;--letter-duration:.7s">p</span><span class="hero-letter" style="--letter-delay:.52s;--letter-duration:.86s">e</span><span class="hero-letter" style="--letter-delay:.48s;--letter-duration:.76s">s</span><span class="hero-letter" style="--letter-delay:.64s;--letter-duration:.9s">t</span></span></span>
-  <h1 class="hero-title" aria-label="Lakatos Gábor"><span aria-hidden="true"><span class="hero-line"><span class="hero-line-in"><span class="hero-letter" style="--letter-delay:.4s;--letter-duration:.72s">L</span><span class="hero-letter" style="--letter-delay:.54s;--letter-duration:.9s">A</span><span class="hero-letter" style="--letter-delay:.47s;--letter-duration:.78s">K</span><span class="hero-letter" style="--letter-delay:.68s;--letter-duration:1s">A</span><span class="hero-letter" style="--letter-delay:.61s;--letter-duration:.82s">T</span><span class="hero-letter" style="--letter-delay:.79s;--letter-duration:1.05s">O</span><span class="hero-letter" style="--letter-delay:.73s;--letter-duration:.86s">S</span></span></span> <br><span class="hero-line"><span class="hero-line-in"><span class="hero-letter accent" style="--letter-delay:.92s;--letter-duration:.95s">G</span><span class="hero-letter accent accent-acute" style="--letter-delay:1.08s;--letter-duration:.78s">Á</span><span class="hero-letter accent" style="--letter-delay:.84s;--letter-duration:1.08s">B</span><span class="hero-letter accent" style="--letter-delay:1.2s;--letter-duration:.88s">O</span><span class="hero-letter accent" style="--letter-delay:1.01s;--letter-duration:1s">R</span></span></span></span></h1>
-  <div class="hero-subtitle"><span class="sr-only">Barber &amp; Hajstylist</span><span aria-hidden="true"><span class="hero-letter" style="--letter-delay:.62s;--letter-duration:.7s">B</span><span class="hero-letter" style="--letter-delay:.76s;--letter-duration:.84s">a</span><span class="hero-letter" style="--letter-delay:.69s;--letter-duration:.76s">r</span><span class="hero-letter" style="--letter-delay:.88s;--letter-duration:.92s">b</span><span class="hero-letter" style="--letter-delay:.81s;--letter-duration:.72s">e</span><span class="hero-letter" style="--letter-delay:.97s;--letter-duration:.86s">r</span> <span class="hero-letter" style="--letter-delay:1.08s;--letter-duration:.75s">&amp;</span> <span class="hero-letter" style="--letter-delay:1.18s;--letter-duration:.88s">H</span><span class="hero-letter" style="--letter-delay:1.31s;--letter-duration:.74s">a</span><span class="hero-letter" style="--letter-delay:1.24s;--letter-duration:.9s">j</span><span class="hero-letter" style="--letter-delay:1.42s;--letter-duration:.8s">s</span><span class="hero-letter" style="--letter-delay:1.36s;--letter-duration:.78s">t</span><span class="hero-letter" style="--letter-delay:1.53s;--letter-duration:.94s">y</span><span class="hero-letter" style="--letter-delay:1.47s;--letter-duration:.76s">l</span><span class="hero-letter" style="--letter-delay:1.64s;--letter-duration:.86s">i</span><span class="hero-letter" style="--letter-delay:1.58s;--letter-duration:.8s">s</span><span class="hero-letter" style="--letter-delay:1.74s;--letter-duration:.92s">t</span></span></div>
+  <h1 class="hero-title" aria-label="Lakatos Gábor"><span aria-hidden="true"><span class="hero-line hero-first"><span class="hero-line-in"><span class="hero-letter" style="--letter-delay:.4s;--letter-duration:.72s">L</span><span class="hero-letter" style="--letter-delay:.54s;--letter-duration:.9s">A</span><span class="hero-letter" style="--letter-delay:.47s;--letter-duration:.78s">K</span><span class="hero-letter" style="--letter-delay:.68s;--letter-duration:1s">A</span><span class="hero-letter" style="--letter-delay:.61s;--letter-duration:.82s">T</span><span class="hero-letter" style="--letter-delay:.79s;--letter-duration:1.05s">O</span><span class="hero-letter" style="--letter-delay:.73s;--letter-duration:.86s">S</span></span><span class="hero-copy hero-cut"><span class="hero-letter" style="--letter-delay:.4s;--letter-duration:.72s">L</span><span class="hero-letter" style="--letter-delay:.54s;--letter-duration:.9s">A</span><span class="hero-letter" style="--letter-delay:.47s;--letter-duration:.78s">K</span><span class="hero-letter" style="--letter-delay:.68s;--letter-duration:1s">A</span><span class="hero-letter" style="--letter-delay:.61s;--letter-duration:.82s">T</span><span class="hero-letter" style="--letter-delay:.79s;--letter-duration:1.05s">O</span><span class="hero-letter" style="--letter-delay:.73s;--letter-duration:.86s">S</span></span></span> <br><span class="hero-line hero-second"><span class="hero-line-in"><span class="hero-letter accent" style="--letter-delay:.92s;--letter-duration:.95s">G</span><span class="hero-letter accent accent-acute" style="--letter-delay:1.08s;--letter-duration:.78s">Á</span><span class="hero-letter accent" style="--letter-delay:.84s;--letter-duration:1.08s">B</span><span class="hero-letter accent" style="--letter-delay:1.2s;--letter-duration:.88s">O</span><span class="hero-letter accent" style="--letter-delay:1.01s;--letter-duration:1s">R</span></span><span class="hero-copy hero-sheen">GÁBOR</span></span></span></h1>
+  <div class="hero-subtitle"><span class="sr-only">Barber &amp; Hajstylist</span><span aria-hidden="true"><span class="hero-letter" style="--d:-9;--letter-delay:.62s;--letter-duration:.7s">B</span><span class="hero-letter" style="--d:-8;--letter-delay:.76s;--letter-duration:.84s">a</span><span class="hero-letter" style="--d:-7;--letter-delay:.69s;--letter-duration:.76s">r</span><span class="hero-letter" style="--d:-6;--letter-delay:.88s;--letter-duration:.92s">b</span><span class="hero-letter" style="--d:-5;--letter-delay:.81s;--letter-duration:.72s">e</span><span class="hero-letter" style="--d:-4;--letter-delay:.97s;--letter-duration:.86s">r</span> <span class="hero-letter" style="--d:-2;--letter-delay:1.08s;--letter-duration:.75s">&amp;</span> <span class="hero-letter" style="--d:0;--letter-delay:1.18s;--letter-duration:.88s">H</span><span class="hero-letter" style="--d:1;--letter-delay:1.31s;--letter-duration:.74s">a</span><span class="hero-letter" style="--d:2;--letter-delay:1.24s;--letter-duration:.9s">j</span><span class="hero-letter" style="--d:3;--letter-delay:1.42s;--letter-duration:.8s">s</span><span class="hero-letter" style="--d:4;--letter-delay:1.36s;--letter-duration:.78s">t</span><span class="hero-letter" style="--d:5;--letter-delay:1.53s;--letter-duration:.94s">y</span><span class="hero-letter" style="--d:6;--letter-delay:1.47s;--letter-duration:.76s">l</span><span class="hero-letter" style="--d:7;--letter-delay:1.64s;--letter-duration:.86s">i</span><span class="hero-letter" style="--d:8;--letter-delay:1.58s;--letter-duration:.8s">s</span><span class="hero-letter" style="--d:9;--letter-delay:1.74s;--letter-duration:.92s">t</span></span></div>
 
     <div class="hero-actions">
       <a href="#booking" class="cta-btn" aria-label="Időpontot foglalok"><span class="cta-label" aria-hidden="true"><span class="hero-letter" style="--letter-delay:.82s;--letter-duration:.68s">I</span><span class="hero-letter" style="--letter-delay:.93s;--letter-duration:.76s">d</span><span class="hero-letter" style="--letter-delay:.88s;--letter-duration:.7s">ő</span><span class="hero-letter" style="--letter-delay:1.04s;--letter-duration:.84s">p</span><span class="hero-letter" style="--letter-delay:1.12s;--letter-duration:.72s">o</span><span class="hero-letter" style="--letter-delay:1.21s;--letter-duration:.86s">n</span><span class="hero-letter" style="--letter-delay:1.16s;--letter-duration:.74s">t</span><span class="hero-letter" style="--letter-delay:1.32s;--letter-duration:.8s">o</span><span class="hero-letter" style="--letter-delay:1.4s;--letter-duration:.7s">t</span> <span class="hero-letter" style="--letter-delay:1.52s;--letter-duration:.82s">f</span><span class="hero-letter" style="--letter-delay:1.61s;--letter-duration:.74s">o</span><span class="hero-letter" style="--letter-delay:1.7s;--letter-duration:.9s">g</span><span class="hero-letter" style="--letter-delay:1.65s;--letter-duration:.72s">l</span><span class="hero-letter" style="--letter-delay:1.82s;--letter-duration:.84s">a</span><span class="hero-letter" style="--letter-delay:1.91s;--letter-duration:.76s">l</span><span class="hero-letter" style="--letter-delay:2.02s;--letter-duration:.88s">o</span><span class="hero-letter" style="--letter-delay:2.12s;--letter-duration:.78s">k</span></span></a>
@@ -537,37 +582,37 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
     <h2 class="section-title">AMIT KÍNÁLOK</h2>
     <div class="services-grid">
         <div class="service-card">
-        <div class="service-name">Klasszikus Hajvágás</div>
+        <h3 class="service-name">Klasszikus Hajvágás</h3>
         <div class="service-desc">Precíz vágás, mosás és formázás — az alap, amit tökéletesen csinálunk.</div>
         <div class="service-price">8 000 Ft</div>
         <div class="service-time">≈ 45 perc</div>
       </div>
       <div class="service-card">
-        <div class="service-name">Szakáll Igazítás</div>
+        <h3 class="service-name">Szakáll Igazítás</h3>
         <div class="service-desc">Formázás, kontúr, borotválás — a részletek számítanak.</div>
         <div class="service-price">4 000 Ft</div>
         <div class="service-time">≈ 30 perc</div>
       </div>
       <div class="service-card">
-        <div class="service-name">Hajvágás + Szakáll</div>
+        <h3 class="service-name">Hajvágás + Szakáll</h3>
         <div class="service-desc">Teljes pakett — hajtól szakállig, egy ülésben, kedvező áron.</div>
         <div class="service-price">10 500 Ft</div>
         <div class="service-time">≈ 70 perc</div>
       </div>
       <div class="service-card">
-        <div class="service-name">Fade Vágás</div>
+        <h3 class="service-name">Fade Vágás</h3>
         <div class="service-desc">Skin fade, low, mid, high — bármilyen gradiensben, precízen.</div>
         <div class="service-price">8 500 Ft</div>
         <div class="service-time">≈ 55 perc</div>
       </div>
       <div class="service-card">
-        <div class="service-name">Klasszikus Borotválás</div>
+        <h3 class="service-name">Klasszikus Borotválás</h3>
         <div class="service-desc">Forró törülközős, klasszikus borotvával — igazi premium élmény.</div>
         <div class="service-price">3 000 Ft</div>
         <div class="service-time">≈ 40 perc</div>
       </div>
       <div class="service-card">
-        <div class="service-name">Gyerek Hajvágás</div>
+        <h3 class="service-name">Gyerek Hajvágás</h3>
         <div class="service-desc">14 év alattiaknak, türelmesen és precízen. Szülők szívesen látottak.</div>
         <div class="service-price">2 500 Ft</div>
         <div class="service-time">≈ 35 perc</div>
@@ -1255,7 +1300,7 @@ window.addEventListener('load',()=>{
     ham.setAttribute('aria-expanded',String(open));
     document.body.style.overflow=open?'hidden':'';
     // Nyitott menünél a mögötte lévő tartalom nem fókuszálható
-    document.querySelectorAll('main,footer,.book-bar').forEach(el=>el.inert=open);
+    document.querySelectorAll('main,footer').forEach(el=>el.inert=open);
   };
   ham.addEventListener('click',()=>setMenu(!isOpen()));
   document.addEventListener('keydown',e=>{
