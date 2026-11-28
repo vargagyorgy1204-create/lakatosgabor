@@ -21,13 +21,9 @@
                                        Recording-mode only.
    ═══════════════════════════════════════════════════════════════════ */
 (function(){
+  // index.html loads this file only in recording mode and scales the stagger itself.
   const recording = document.documentElement.classList.contains('recording-mode');
 
-  // Scale down the JS-assigned stagger (gallery grids + paired elements)
-  // so recording mode settles fast even though it uses the same code
-  // path as normal browsing. No-op when recording mode is off.
-  const STAGGER_SCALE = recording ? (1/6) : 1;
-  window.__RECORDING_STAGGER_SCALE__ = STAGGER_SCALE;
 
   // ── window.__heroReady ────────────────────────────────────────────
   function whenAnimDone(el){

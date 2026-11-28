@@ -20,9 +20,6 @@ html.recording-mode .hero-actions{
   animation-duration:.3s !important;
   animation-delay:.3s !important;
 }
-html.recording-mode .social-btn{
-  animation-duration:.2s !important;
-}
 
 /* ── Scroll-reveal: collapse every duration to one short value ──────
    Delays that come from the JS-assigned --gallery-delay / inline
