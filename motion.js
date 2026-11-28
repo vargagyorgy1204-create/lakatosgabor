@@ -430,7 +430,8 @@
 
   // The footer word drifts a little as the footer comes into view
   function footerParallax(){
-    gsap.fromTo('.footer-word',{y:phone?14:36},{y:phone?-6:-14,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+    // ends exactly centred; the footer has room for this small offset
+    gsap.fromTo('.footer-word',{y:phone?8:16},{y:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
   }
 
   // The calendar, fonts and images can change the page height after setup

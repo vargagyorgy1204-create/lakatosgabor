@@ -297,11 +297,15 @@ section{padding:90px 40px}
 .hours-table .closed{color:var(--muted)}
 
 /* FOOTER */
-footer{background:var(--dark);position:relative;overflow:hidden}
-.footer-stage{position:relative;padding:52px 20px 0}
+/* alul csak nagyon széles képernyőn kell többlethely, hogy a felirat ne lógjon ki */
+footer{background:var(--dark);position:relative;overflow:hidden;padding-bottom:max(0px,calc(9.65vw - 202px))}
+/* a felső hely a felirat magasságával együtt nő */
+.footer-stage{--pad:max(52px,calc(9.65vw - 64px));position:relative;padding:var(--pad) 20px 0}
 /* óriás körvonalas felirat a teljes képernyőszélességen */
-.footer-word{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;container-type:inline-size;pointer-events:none}
-.footer-word::before{content:attr(data-word);font-family:'Bebas Neue',sans-serif;font-size:28.4cqw;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(245,240,232,.085)}
+/* HAJSTYLIST: az SVG a teljes szélességre feszíti (kétoldalt ~2% margó), a logó-blokk közepén */
+.footer-word{position:absolute;left:0;right:0;top:var(--pad);bottom:0;display:flex;align-items:center;pointer-events:none}
+.footer-word svg{display:block;width:100%;height:auto;flex-shrink:0;overflow:visible}
+.footer-word text{font-family:'Bebas Neue',sans-serif;font-size:275px;fill:none;stroke:rgba(245,240,232,.102);stroke-width:1px;vector-effect:non-scaling-stroke}
 .footer-top,.footer-bottom{position:relative;max-width:960px;margin:0 auto}
 .footer-top{display:flex;justify-content:center}
 .footer-brand{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -347,7 +351,7 @@ footer{background:var(--dark);position:relative;overflow:hidden}
 .footer-made{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 28px;border:1px solid var(--rust);border-radius:50px;font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--cream);white-space:nowrap;transition:background .25s,color .25s}
 .footer-made:hover{background:var(--btn);color:#fff}
 @media(max-width:768px){
-  .footer-stage{padding-top:40px}
+  .footer-stage{--pad:40px}
   .footer-bottom{grid-template-columns:1fr;justify-items:center;text-align:center;gap:32px;padding:32px 20px}
   .footer-made{order:-1}
   .footer-year{text-align:center;margin-top:-24px}
@@ -947,7 +951,7 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
 <!-- FOOTER -->
 <footer>
   <div class="footer-stage">
-    <div class="footer-word" aria-hidden="true" data-word="HAJSTYLIST"></div>
+    <div class="footer-word" aria-hidden="true"><svg viewBox="0 0 1000 210" focusable="false"><text x="20" y="201" textLength="960" lengthAdjust="spacingAndGlyphs">HAJSTYLIST</text></svg></div>
     <div class="footer-top">
       <div class="footer-brand">
         <div class="footer-logo"><img src="img/logo-280.webp" srcset="img/logo-180.webp 180w, img/logo-280.webp 280w, img/logo-500.webp 500w" sizes="220px" width="500" height="500" loading="lazy" alt="Lakatos Barber"></div>
