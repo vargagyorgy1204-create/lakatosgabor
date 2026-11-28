@@ -43,6 +43,8 @@
   const headerCta=document.querySelector('.nav-book');
   new IntersectionObserver(([entry])=>{
     headerCta.classList.toggle('is-shown',!entry.isIntersecting);
+    // over the hero only the morph shape is visible: the link itself is not usable there
+    headerCta.inert=entry.isIntersecting&&window.matchMedia('(min-width:769px)').matches;
   },{rootMargin:'-90px 0px 0px 0px'}).observe(document.getElementById('hero'));
 
   /* ── everything else starts on the first sign of a visitor ────────── */
@@ -68,6 +70,7 @@
         hero();
         marqueeVelocity();
         sections();
+        footerParallax();
         watchHeight();
         if(mouse) return loadScript('vendor/lenis.min.js').then(smoothScroll);
       })
@@ -393,6 +396,11 @@
         gsap.fromTo(word,{y:shift},{y:-shift,ease:'none',scrollTrigger:{trigger:section,start:'top bottom',end:'bottom top',scrub:true}});
       });
     }
+  }
+
+  // The footer word drifts a little as the footer comes into view
+  function footerParallax(){
+    gsap.fromTo('.footer-word',{y:phone?14:36},{y:phone?-6:-14,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
   }
 
   // The calendar, fonts and images can change the page height after setup
