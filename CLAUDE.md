@@ -3,3 +3,14 @@
 - NO Lighthouse, NO frame sequences/videos, NO extra viewports unless the prompt explicitly says "FULL CHECK".
 - Lighthouse only when asked, and then 1 run per mode (not a median).
 - Keep reports short: what changed, anything I must check, commit hash.
+
+## Demo honesty rules
+- Footer sentence, exactly, in this one place only (no other concept/demo disclaimer on the page or in meta):
+  "Koncepció weboldal a VarBro portfóliójához; nem a vállalkozás hivatalos oldala. Az elérhetőségek, a vélemények és a számadatok illusztrációk."
+- "Made by VarBro" pill next to it → https://varbro.pro
+- No "(minta)" / "(fiktív)" / "(demó)" labels next to numbers, reviews, prices or contacts.
+- Phone: +36 30 000 0000 as a tel: link. E-mail: plain text, no mailto:, only a reserved .invalid domain (never example.com or a domain someone could own).
+- Address: invented or district only, never a real third-party street address.
+- Review authors: first name + initial (or initials), no full names.
+- Social buttons are demo buttons with no links. Keep <meta name="robots" content="noindex">.
+- The booking confirmation keeps saying nothing was sent (it describes behaviour, it is not a disclaimer label).

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lakatos Gábor — Barber Budapest</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Lakatos Gábor barber, Budapest: koncepció weboldal fiktív adatokkal. Szolgáltatások, galéria és online időpontfoglalás bemutatója.">
+<meta name="description" content="Lakatos Gábor barber, Budapest: szolgáltatások, galéria és online időpontfoglalás bemutatója.">
 <link rel="canonical" href="https://vargagyorgy1204-create.github.io/lakatosgabor/">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="hu_HU">
 <meta property="og:url" content="https://vargagyorgy1204-create.github.io/lakatosgabor/">
 <meta property="og:title" content="Lakatos Gábor — Barber Budapest">
-<meta property="og:description" content="Lakatos Gábor barber, Budapest: koncepció weboldal fiktív adatokkal. Szolgáltatások, galéria és online időpontfoglalás bemutatója.">
+<meta property="og:description" content="Lakatos Gábor barber, Budapest: szolgáltatások, galéria és online időpontfoglalás bemutatója.">
 <meta property="og:image" content="https://vargagyorgy1204-create.github.io/lakatosgabor/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -148,7 +148,6 @@ section{padding:90px 40px}
 .about-text.reveal.visible .stat-item:nth-child(4){transition-delay:1050ms}
 .stat-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--gold);line-height:1}
 .stat-label{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gray);margin-top:2px}
-.sample-tag{font-size:12px;letter-spacing:0;text-transform:none}
 
 /* SERVICES */
 #services{background:#111111}
@@ -200,7 +199,6 @@ section{padding:90px 40px}
 #reviews .reveal{transform:translateY(24px);transition:opacity 1.2s ease-out,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 #reviews .reveal.visible{transform:translateY(0)}
 #reviews .section-eyebrow,#reviews .section-title{text-align:right}
-.reviews-note{font-size:var(--text);color:#A0A0A0;text-align:right;margin:-12px 0 20px}
 .reviews-wrap{position:relative}
 .reviews-scroll{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 24px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .reviews-scroll::-webkit-scrollbar{display:none}
@@ -289,6 +287,8 @@ section{padding:90px 40px}
 .location-info{background:var(--card);border:1px solid var(--rust);padding:28px;border-radius:16px}
 .location-info p{font-size:var(--text);color:#A8A8A8;line-height:1.7;margin-bottom:10px}
 .location-info strong{color:var(--cream);font-weight:600}
+.contact-tel{display:inline-block;color:inherit;text-underline-offset:3px}
+.contact-tel:hover{color:var(--rust-light)}
 .hours-table{width:100%;margin-top:20px;border-collapse:collapse}
 .hours-table tr{border-bottom:1px solid var(--border)}
 .hours-table tr:last-child{border-bottom:none}
@@ -488,7 +488,7 @@ html.motion .mobile-menu.open a{opacity:1;transform:translateY(0);transition:opa
 /* vélemények: a kártyasáv a képernyő széléig ér, a két szélén puha elhalványulással */
 html.motion #reviews{padding-inline:0}
 html.motion #reviews .section-container{max-width:none}
-html.motion #reviews .section-eyebrow,html.motion #reviews .section-title,html.motion #reviews .reviews-note,html.motion #reviews .reviews-nav{width:min(960px,100% - 40px);margin-inline:auto}
+html.motion #reviews .section-eyebrow,html.motion #reviews .section-title,html.motion #reviews .reviews-nav{width:min(960px,100% - 40px);margin-inline:auto}
 html.motion .reviews-scroll{--fade:clamp(28px,9vw,180px);padding-inline:max(20px,calc(50% - 480px));-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
 html.motion .reviews-scroll.is-looping{padding-inline:0}
 /* a maszk a fókuszkeretet is levágná, ezért a szülőn rajzoljuk ki */
@@ -602,10 +602,10 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
 
     <div class="hero-actions">
       <div class="social-grid">
-        <span class="social-in" style="--i:0"><button type="button" class="social-demo social-pill" aria-label="Facebook (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg><span class="social-name">Facebook</span></button></span>
-        <span class="social-in" style="--i:1"><button type="button" class="social-demo social-pill" aria-label="Instagram (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg><span class="social-name">Instagram</span></button></span>
-        <span class="social-in" style="--i:2"><button type="button" class="social-demo social-pill" aria-label="TikTok (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="social-name">TikTok</span></button></span>
-        <span class="social-in" style="--i:3"><button type="button" class="social-demo social-pill" aria-label="Spotify (demó)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="social-name">Spotify</span></button></span>
+        <span class="social-in" style="--i:0"><button type="button" class="social-demo social-pill" aria-label="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg><span class="social-name">Facebook</span></button></span>
+        <span class="social-in" style="--i:1"><button type="button" class="social-demo social-pill" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg><span class="social-name">Instagram</span></button></span>
+        <span class="social-in" style="--i:2"><button type="button" class="social-demo social-pill" aria-label="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="social-name">TikTok</span></button></span>
+        <span class="social-in" style="--i:3"><button type="button" class="social-demo social-pill" aria-label="Spotify"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="social-name">Spotify</span></button></span>
       </div>
       <a href="#booking" class="cta-btn" aria-label="Időpontot foglalok"><span class="cta-label" aria-hidden="true"><span class="hero-letter" style="--letter-delay:.82s;--letter-duration:.68s">I</span><span class="hero-letter" style="--letter-delay:.93s;--letter-duration:.76s">d</span><span class="hero-letter" style="--letter-delay:.88s;--letter-duration:.7s">ő</span><span class="hero-letter" style="--letter-delay:1.04s;--letter-duration:.84s">p</span><span class="hero-letter" style="--letter-delay:1.12s;--letter-duration:.72s">o</span><span class="hero-letter" style="--letter-delay:1.21s;--letter-duration:.86s">n</span><span class="hero-letter" style="--letter-delay:1.16s;--letter-duration:.74s">t</span><span class="hero-letter" style="--letter-delay:1.32s;--letter-duration:.8s">o</span><span class="hero-letter" style="--letter-delay:1.4s;--letter-duration:.7s">t</span> <span class="hero-letter" style="--letter-delay:1.52s;--letter-duration:.82s">f</span><span class="hero-letter" style="--letter-delay:1.61s;--letter-duration:.74s">o</span><span class="hero-letter" style="--letter-delay:1.7s;--letter-duration:.9s">g</span><span class="hero-letter" style="--letter-delay:1.65s;--letter-duration:.72s">l</span><span class="hero-letter" style="--letter-delay:1.82s;--letter-duration:.84s">a</span><span class="hero-letter" style="--letter-delay:1.91s;--letter-duration:.76s">l</span><span class="hero-letter" style="--letter-delay:2.02s;--letter-duration:.88s">o</span><span class="hero-letter" style="--letter-delay:2.12s;--letter-duration:.78s">k</span></span></a>
     </div>
@@ -638,19 +638,19 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
         <div class="about-stats">
           <div class="stat-item">
             <div class="stat-num">3+</div>
-            <div class="stat-label">Év tapasztalat <span class="sample-tag">(minta)</span></div>
+            <div class="stat-label">Év tapasztalat</div>
           </div>
           <div class="stat-item">
             <div class="stat-num">800+</div>
-            <div class="stat-label">Elégedett ügyfél <span class="sample-tag">(minta)</span></div>
+            <div class="stat-label">Elégedett ügyfél</div>
           </div>
           <div class="stat-item">
             <div class="stat-num">3K+</div>
-            <div class="stat-label">Elvégzett vágás <span class="sample-tag">(minta)</span></div>
+            <div class="stat-label">Elvégzett vágás</div>
           </div>
           <div class="stat-item">
             <div class="stat-num">4.9★</div>
-            <div class="stat-label">Átlagos értékelés <span class="sample-tag">(minta)</span></div>
+            <div class="stat-label">Átlagos értékelés</div>
           </div>
         </div>
       </div>
@@ -753,7 +753,6 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
   <div class="section-container">
     <div class="section-eyebrow">Vélemények</div>
     <h2 class="section-title">MIT MONDANAK</h2>
-    <p class="reviews-note">Minta vélemények (fiktív)</p>
     <div class="reviews-wrap">
     <div class="reviews-nav">
       <button type="button" class="reviews-btn" id="rev-prev" aria-label="Előző">
@@ -763,14 +762,14 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
         <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
       </button>
     </div>
-    <div class="reviews-scroll" tabindex="0" role="region" aria-label="Minta vélemények, oldalra görgethető">
+    <div class="reviews-scroll" tabindex="0" role="region" aria-label="Vélemények, oldalra görgethető">
       <div class="review-card">
         <div class="review-quote" aria-hidden="true"></div>
         <div class="review-text">Gábornál jártam először, és nem fogok máshová menni. Pontosan azt kaptam, amit kértem. Profi, gyors, barátságos légkör.</div>
         <div class="review-footer">
-          <div class="review-avatar" aria-hidden="true">KP</div>
+          <div class="review-avatar" aria-hidden="true">PK</div>
           <div>
-            <div class="review-name">Kovács Péter</div>
+            <div class="review-name">Péter K.</div>
             <div class="review-stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</div>
             <div class="review-source">2026 május</div>
           </div>
@@ -780,9 +779,9 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
         <div class="review-quote" aria-hidden="true"></div>
         <div class="review-text">Az online foglalás szuper egyszerű, és mindig pontosan kezdik az időpontot. A fade vágásban abszolút mester.</div>
         <div class="review-footer">
-          <div class="review-avatar" aria-hidden="true">NÁ</div>
+          <div class="review-avatar" aria-hidden="true">ÁN</div>
           <div>
-            <div class="review-name">Nagy Ádám</div>
+            <div class="review-name">Ádám N.</div>
             <div class="review-stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</div>
             <div class="review-source">2026 április</div>
           </div>
@@ -792,9 +791,9 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
         <div class="review-quote" aria-hidden="true"></div>
         <div class="review-text">Féltem az első barber látogatástól, de Gábor megmagyarázott mindent. Baromi jól éreztem magam. Visszajövök!</div>
         <div class="review-footer">
-          <div class="review-avatar" aria-hidden="true">HB</div>
+          <div class="review-avatar" aria-hidden="true">BH</div>
           <div>
-            <div class="review-name">Horváth Bence</div>
+            <div class="review-name">Bence H.</div>
             <div class="review-stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</div>
             <div class="review-source">2026 március</div>
           </div>
@@ -804,9 +803,9 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
         <div class="review-quote" aria-hidden="true"></div>
         <div class="review-text">A szakáll igazítás tökéletes lett. Látszik, hogy Gábor nem siet, mindent precízen csinál. Már a harmadik alkalom, és minden egyes alkalommal elégedett vagyok.</div>
         <div class="review-footer">
-          <div class="review-avatar" aria-hidden="true">SM</div>
+          <div class="review-avatar" aria-hidden="true">MS</div>
           <div>
-            <div class="review-name">Szabó Márk</div>
+            <div class="review-name">Márk S.</div>
             <div class="review-stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</div>
             <div class="review-source">2026 február</div>
           </div>
@@ -816,9 +815,9 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
         <div class="review-quote" aria-hidden="true"></div>
         <div class="review-text">Kellemes hely, klassz zene, és a munka is kiváló. Gábor tud hallgatni és pontosan érti, mit szeretne az ember. Mindenkinek ajánlom!</div>
         <div class="review-footer">
-          <div class="review-avatar" aria-hidden="true">KB</div>
+          <div class="review-avatar" aria-hidden="true">BK</div>
           <div>
-            <div class="review-name">Kiss Balázs</div>
+            <div class="review-name">Balázs K.</div>
             <div class="review-stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</div>
             <div class="review-source">2026 január</div>
           </div>
@@ -828,9 +827,9 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
         <div class="review-quote" aria-hidden="true"></div>
         <div class="review-text">Régóta kerestem egy megbízható borbélyt. Gábornál megtaláltam. Az eredmény mindig egységes, soha nem kell aggódni, hogy milyen lesz.</div>
         <div class="review-footer">
-          <div class="review-avatar" aria-hidden="true">TD</div>
+          <div class="review-avatar" aria-hidden="true">DT</div>
           <div>
-            <div class="review-name">Tóth Dávid</div>
+            <div class="review-name">Dávid T.</div>
             <div class="review-stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</div>
             <div class="review-source">2025 december</div>
           </div>
@@ -881,7 +880,7 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
           </div>
           <div class="form-group">
             <label class="form-label" for="bookEmail">Email cím</label>
-            <input type="email" class="form-input" id="bookEmail" name="email" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" placeholder="pelda@example.com">
+            <input type="email" class="form-input" id="bookEmail" name="email" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" placeholder="nev@pelda.invalid">
             <span class="field-error" id="bookEmail-error"></span>
           </div>
           <div class="form-group">
@@ -927,14 +926,14 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
       </div>
       <div class="location-info">
         <p><strong>Lakatos Barber Studio</strong></p>
-        <p>Minta utca 1.,<br>1000 Budapest (fiktív)</p>
+        <p>Minta utca 1.,<br>1000 Budapest</p>
         <p style="margin-top:16px">
           <strong>Telefon:</strong><br>
-          +36 30 000 0000
+          <a class="contact-tel" href="tel:+36300000000">+36 30 000 0000</a>
         </p>
         <p>
           <strong>Email:</strong><br>
-          info@example.com
+          info@lakatosbarber.invalid
         </p>
         <table class="hours-table">
           <tr><td>Hétfő – Péntek</td><td><strong>09:00 – 19:00</strong></td></tr>
@@ -957,16 +956,16 @@ html.motion.lenis{height:auto;scroll-behavior:auto}
         <div class="footer-logo"><img src="img/logo-280.webp" srcset="img/logo-180.webp 180w, img/logo-280.webp 280w, img/logo-500.webp 500w" sizes="220px" width="500" height="500" loading="lazy" alt="Lakatos Barber"></div>
         <p class="footer-sub">Barber &amp; hajstylist · Budapest</p>
         <div class="footer-social">
-        <span class="social-in" style="--i:0"><button type="button" class="social-demo" aria-label="Facebook (demó)"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg></button></span>
-        <span class="social-in" style="--i:1"><button type="button" class="social-demo" aria-label="Instagram (demó)"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></button></span>
-        <span class="social-in" style="--i:2"><button type="button" class="social-demo" aria-label="TikTok (demó)"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></button></span>
-        <span class="social-in" style="--i:3"><button type="button" class="social-demo" aria-label="Spotify (demó)"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></button></span>
+        <span class="social-in" style="--i:0"><button type="button" class="social-demo" aria-label="Facebook"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg></button></span>
+        <span class="social-in" style="--i:1"><button type="button" class="social-demo" aria-label="Instagram"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></button></span>
+        <span class="social-in" style="--i:2"><button type="button" class="social-demo" aria-label="TikTok"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></button></span>
+        <span class="social-in" style="--i:3"><button type="button" class="social-demo" aria-label="Spotify"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></button></span>
         </div>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
-    <p class="footer-copy">Ez egy koncepció weboldal, a cég és az adatok fiktívek.</p>
+    <p class="footer-copy">Koncepció weboldal a VarBro portfóliójához; nem a vállalkozás hivatalos oldala. Az elérhetőségek, a vélemények és a számadatok illusztrációk.</p>
     <a class="footer-made" href="https://varbro.pro" target="_blank" rel="noopener" lang="en">Made by VarBro</a>
     <p class="footer-year">© 2026</p>
   </div>
@@ -1185,7 +1184,7 @@ const slotError=document.getElementById('slotError');
 const MESSAGES={
   bookName:{empty:'Kérjük, adja meg a nevét.',bad:'Kérjük, adja meg a nevét.'},
   bookPhone:{empty:'Kérjük, adja meg a telefonszámát.',bad:'Kérjük, érvényes telefonszámot adjon meg, például: +36 30 000 0000.'},
-  bookEmail:{bad:'Kérjük, érvényes e-mail címet adjon meg, például: pelda@example.com.'},
+  bookEmail:{bad:'Kérjük, érvényes e-mail címet adjon meg, például: nev@pelda.invalid.'},
   bookService:{empty:'Kérjük, válasszon szolgáltatást.'}
 };
 

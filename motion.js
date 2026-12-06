@@ -409,7 +409,7 @@
       about:()=>{reveal(q('#about .section-eyebrow,#about .section-title,.about-text p,.stat-item'));clipReveal(q('.about-photo'),1.15);countUp();},
       services:()=>{reveal(q('#services .section-eyebrow,#services .section-title'));cardReveal(q('.service-card'));},
       gallery:()=>{reveal(q('#gallery .section-eyebrow,#gallery .section-title'));clipReveal(q('.gallery-item'),1.1);},
-      reviews:()=>{reveal(q('#reviews .section-eyebrow,#reviews .section-title,.reviews-note'));watch({node:document.querySelector('.reviews-wrap'),cards:true});},
+      reviews:()=>{reveal(q('#reviews .section-eyebrow,#reviews .section-title'));watch({node:document.querySelector('.reviews-wrap'),cards:true});},
       booking:()=>{
         reveal(q('#booking .section-eyebrow,#booking .section-title'));
         watch({node:document.querySelector('.calendar-wrap'),from:-1});
