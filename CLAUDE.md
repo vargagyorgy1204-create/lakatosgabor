@@ -9,7 +9,8 @@
   "Koncepció weboldal a VarBro portfóliójához; nem a vállalkozás hivatalos oldala. Az elérhetőségek, a vélemények és a számadatok illusztrációk."
 - "Made by VarBro" pill next to it → https://varbro.pro
 - No "(minta)" / "(fiktív)" / "(demó)" labels next to numbers, reviews, prices or contacts.
-- Phone: +36 30 000 0000 as a tel: link. E-mail: plain text, no mailto:, only a reserved .invalid domain (never example.com or a domain someone could own).
+- Phone: +36 30 000 0000 as a tel: link.
+- Demo sites show no e-mail address — phone placeholder + form only. No mailto: links. The form placeholder may be "nev@pelda.hu".
 - Address: "Budapest, VII. kerület" (district only), no street or house number.
 - Review authors: first name + initial (or initials), no full names.
 - Social buttons are demo buttons with no links. Keep <meta name="robots" content="noindex">.
