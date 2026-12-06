@@ -10,7 +10,7 @@
 - "Made by VarBro" pill next to it → https://varbro.pro
 - No "(minta)" / "(fiktív)" / "(demó)" labels next to numbers, reviews, prices or contacts.
 - Phone: +36 30 000 0000 as a tel: link. E-mail: plain text, no mailto:, only a reserved .invalid domain (never example.com or a domain someone could own).
-- Address: invented or district only, never a real third-party street address.
+- Address: "Budapest, VII. kerület" (district only), no street or house number.
 - Review authors: first name + initial (or initials), no full names.
 - Social buttons are demo buttons with no links. Keep <meta name="robots" content="noindex">.
 - The booking confirmation keeps saying nothing was sent (it describes behaviour, it is not a disclaimer label).
